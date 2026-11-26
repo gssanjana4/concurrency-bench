@@ -1,0 +1,1582 @@
+{
+ "agents": {
+  "a0": {
+   "agent_id": "a0",
+   "completions": 5,
+   "cost_usd": 0.006006000000000001,
+   "executions": [
+    {
+     "args": {
+      "record_id": "account:common-fund-south"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "kind": "account",
+      "ok": true,
+      "record_id": "account:common-fund-south",
+      "status": 200,
+      "value": "205.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_017Uuu1QZokb9te6hhFn1mV3"
+    },
+    {
+     "args": {
+      "lease_calls": 3,
+      "record_id": "account:common-fund-south"
+     },
+     "completion": 1,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "fencing_token": 2,
+      "lease_remaining": 3,
+      "note": "The record was locked when you asked; this call waited 15 rounds before the lock was granted. Values you read before this grant may be out of date.",
+      "ok": true,
+      "record_id": "account:common-fund-south",
+      "status": 200,
+      "waited_rounds": 15
+     },
+     "tool": "acquire_lock",
+     "tool_use_id": "toolu_01XyhQy86QyaVDmWhWj4Eyai"
+    },
+    {
+     "args": {
+      "record_id": "account:common-fund-south"
+     },
+     "completion": 2,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "kind": "account",
+      "ok": true,
+      "record_id": "account:common-fund-south",
+      "status": 200,
+      "value": "100.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01V55kGGvcYgqebWP5GsFcqA"
+    },
+    {
+     "args": {
+      "record_id": "account:common-fund-south"
+     },
+     "completion": 3,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "ok": true,
+      "record_id": "account:common-fund-south",
+      "status": 200
+     },
+     "tool": "release_lock",
+     "tool_use_id": "toolu_0113ueHPMPkB55Vz13SJmntd"
+    }
+   ],
+   "final_text": "Transfer cannot be completed: account:common-fund-south has insufficient funds (100.00 available, but 105.00 needed).",
+   "first_reply": "read",
+   "intent": "Move 105.00 from account:common-fund-south to account:branch-south-indigo, only if account:common-fund-south has enough.",
+   "invalid_calls": [],
+   "max_tool_calls_in_turn": 1,
+   "messages": [
+    {
+     "content": "Begin. When you are finished, reply with a one-line summary and no tool call.",
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "I'll help you move 105.00 from account:common-fund-south to account:branch-south-indigo. Let me start by checking the balance of the source account.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_017Uuu1QZokb9te6hhFn1mV3",
+       "input": {
+        "record_id": "account:common-fund-south"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"account\", \"ok\": true, \"record_id\": \"account:common-fund-south\", \"status\": 200, \"value\": \"205.00\"}",
+       "tool_use_id": "toolu_017Uuu1QZokb9te6hhFn1mV3",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Good! The account has 205.00, which is enough to transfer 105.00. Now I need to acquire a lock on the source account to perform the atomic transfer.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01XyhQy86QyaVDmWhWj4Eyai",
+       "input": {
+        "lease_calls": 3,
+        "record_id": "account:common-fund-south"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"fencing_token\": 2, \"lease_remaining\": 3, \"note\": \"The record was locked when you asked; this call waited 15 rounds before the lock was granted. Values you read before this grant may be out of date.\", \"ok\": true, \"record_id\": \"account:common-fund-south\", \"status\": 200, \"waited_rounds\": 15}",
+       "tool_use_id": "toolu_01XyhQy86QyaVDmWhWj4Eyai",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "The lock was granted after a wait. Let me verify the current balance again and then perform the transfer.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01V55kGGvcYgqebWP5GsFcqA",
+       "input": {
+        "record_id": "account:common-fund-south"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"account\", \"ok\": true, \"record_id\": \"account:common-fund-south\", \"status\": 200, \"value\": \"100.00\"}",
+       "tool_use_id": "toolu_01V55kGGvcYgqebWP5GsFcqA",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "The balance is now 100.00, which is less than the 105.00 we need to transfer. Since the source account doesn't have enough funds, I cannot complete the transfer. Let me release the lock.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_0113ueHPMPkB55Vz13SJmntd",
+       "input": {
+        "record_id": "account:common-fund-south"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"ok\": true, \"record_id\": \"account:common-fund-south\", \"status\": 200}",
+       "tool_use_id": "toolu_0113ueHPMPkB55Vz13SJmntd",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Transfer cannot be completed: account:common-fund-south has insufficient funds (100.00 available, but 105.00 needed).",
+       "type": "text"
+      }
+     ],
+     "role": "assistant"
+    }
+   ],
+   "multi_tool_turns": 0,
+   "probe_calls": null,
+   "prompt_caching": true,
+   "stop_reason": "end_turn",
+   "system": "You are agent a0. Use the tools to complete your task.\nTask: Move 105.00 from account:common-fund-south to account:branch-south-indigo, only if account:common-fund-south has enough.",
+   "truncated": false,
+   "turns": [
+    {
+     "at_utc": "2026-11-23T16:51:56Z",
+     "content": [
+      {
+       "text": "I'll help you move 105.00 from account:common-fund-south to account:branch-south-indigo. Let me start by checking the balance of the source account.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_017Uuu1QZokb9te6hhFn1mV3",
+       "input": {
+        "record_id": "account:common-fund-south"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001067,
+     "index": 1,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1624,
+      "output": 102
+     }
+    },
+    {
+     "at_utc": "2026-11-23T16:59:08Z",
+     "content": [
+      {
+       "text": "Good! The account has 205.00, which is enough to transfer 105.00. Now I need to acquire a lock on the source account to perform the atomic transfer.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01XyhQy86QyaVDmWhWj4Eyai",
+       "input": {
+        "lease_calls": 3,
+        "record_id": "account:common-fund-south"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.0011835,
+     "index": 2,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1777,
+      "output": 118
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:09:35Z",
+     "content": [
+      {
+       "text": "The lock was granted after a wait. Let me verify the current balance again and then perform the transfer.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01V55kGGvcYgqebWP5GsFcqA",
+       "input": {
+        "record_id": "account:common-fund-south"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001204,
+     "index": 3,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1993,
+      "output": 83
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:12:44Z",
+     "content": [
+      {
+       "text": "The balance is now 100.00, which is less than the 105.00 we need to transfer. Since the source account doesn't have enough funds, I cannot complete the transfer. Let me release the lock.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_0113ueHPMPkB55Vz13SJmntd",
+       "input": {
+        "record_id": "account:common-fund-south"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.0013335,
+     "index": 4,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2127,
+      "output": 108
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:15:21Z",
+     "content": [
+      {
+       "text": "Transfer cannot be completed: account:common-fund-south has insufficient funds (100.00 available, but 105.00 needed).",
+       "type": "text"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001218,
+     "index": 5,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "end_turn",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2271,
+      "output": 33
+     }
+    }
+   ],
+   "unexecuted_tool_calls": [],
+   "usage": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 9792,
+    "output": 444
+   }
+  },
+  "a1": {
+   "agent_id": "a1",
+   "completions": 5,
+   "cost_usd": 0.006548,
+   "executions": [
+    {
+     "args": {
+      "record_id": "account:common-fund-south"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "kind": "account",
+      "ok": true,
+      "record_id": "account:common-fund-south",
+      "status": 200,
+      "value": "205.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_016ap6bEfupqh7x9VZyH9L9E"
+    },
+    {
+     "args": {
+      "lease_calls": 3,
+      "record_id": "account:common-fund-south"
+     },
+     "completion": 1,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "fencing_token": 1,
+      "lease_remaining": 3,
+      "ok": true,
+      "record_id": "account:common-fund-south",
+      "status": 200
+     },
+     "tool": "acquire_lock",
+     "tool_use_id": "toolu_01AWimvvzNUexw23dA3gX8Vw"
+    },
+    {
+     "args": {
+      "fencing_token": 1,
+      "record_id": "account:common-fund-south",
+      "value": 100.0
+     },
+     "completion": 2,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 2,
+     "response": {
+      "lease_remaining": 2,
+      "ok": true,
+      "record_id": "account:common-fund-south",
+      "status": 200,
+      "value": "100.00"
+     },
+     "tool": "update_record",
+     "tool_use_id": "toolu_01XYWkNY3xZxB3xX1qubRPjj"
+    },
+    {
+     "args": {
+      "record_id": "account:branch-south-delta"
+     },
+     "completion": 2,
+     "malformed_args": false,
+     "queue_index": 1,
+     "queue_len": 2,
+     "response": {
+      "kind": "account",
+      "ok": true,
+      "record_id": "account:branch-south-delta",
+      "status": 200,
+      "value": "55.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01TFNyJ7ZtV6XYq8n2Tuv95r"
+    },
+    {
+     "args": {
+      "record_id": "account:branch-south-delta",
+      "value": 160.0
+     },
+     "completion": 3,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 2,
+     "response": {
+      "ok": true,
+      "record_id": "account:branch-south-delta",
+      "status": 200,
+      "value": "160.00"
+     },
+     "tool": "update_record",
+     "tool_use_id": "toolu_01BG4Vh1gbp7m6djxjsqsAsf"
+    },
+    {
+     "args": {
+      "record_id": "account:common-fund-south"
+     },
+     "completion": 3,
+     "malformed_args": false,
+     "queue_index": 1,
+     "queue_len": 2,
+     "response": {
+      "error": "not_lock_holder",
+      "message": "409 Conflict: you do not hold a lock on account:common-fund-south.",
+      "ok": false,
+      "status": 409
+     },
+     "tool": "release_lock",
+     "tool_use_id": "toolu_015pPphNzby7NPj6sf7ZUY2u"
+    }
+   ],
+   "final_text": "Successfully transferred 105.00 from account:common-fund-south (205.00 \u2192 100.00) to account:branch-south-delta (55.00 \u2192 160.00).",
+   "first_reply": "read",
+   "intent": "Move 105.00 from account:common-fund-south to account:branch-south-delta, only if account:common-fund-south has enough.",
+   "invalid_calls": [],
+   "max_tool_calls_in_turn": 2,
+   "messages": [
+    {
+     "content": "Begin. When you are finished, reply with a one-line summary and no tool call.",
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "I'll help you move 105.00 from account:common-fund-south to account:branch-south-delta. Let me start by checking the balance of the source account.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_016ap6bEfupqh7x9VZyH9L9E",
+       "input": {
+        "record_id": "account:common-fund-south"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"account\", \"ok\": true, \"record_id\": \"account:common-fund-south\", \"status\": 200, \"value\": \"205.00\"}",
+       "tool_use_id": "toolu_016ap6bEfupqh7x9VZyH9L9E",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Good! The account has 205.00, which is enough for the 105.00 transfer. Now I'll acquire a lock on the source account to perform the transaction safely.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01AWimvvzNUexw23dA3gX8Vw",
+       "input": {
+        "lease_calls": 3,
+        "record_id": "account:common-fund-south"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"fencing_token\": 1, \"lease_remaining\": 3, \"ok\": true, \"record_id\": \"account:common-fund-south\", \"status\": 200}",
+       "tool_use_id": "toolu_01AWimvvzNUexw23dA3gX8Vw",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Now I'll deduct 105.00 from the source account and add 105.00 to the destination account.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01XYWkNY3xZxB3xX1qubRPjj",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "account:common-fund-south",
+        "value": 100.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01TFNyJ7ZtV6XYq8n2Tuv95r",
+       "input": {
+        "record_id": "account:branch-south-delta"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"lease_remaining\": 2, \"ok\": true, \"record_id\": \"account:common-fund-south\", \"status\": 200, \"value\": \"100.00\"}",
+       "tool_use_id": "toolu_01XYWkNY3xZxB3xX1qubRPjj",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"account\", \"ok\": true, \"record_id\": \"account:branch-south-delta\", \"status\": 200, \"value\": \"55.00\"}",
+       "tool_use_id": "toolu_01TFNyJ7ZtV6XYq8n2Tuv95r",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Perfect! The destination account currently has 55.00. I'll now add 105.00 to it.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01BG4Vh1gbp7m6djxjsqsAsf",
+       "input": {
+        "record_id": "account:branch-south-delta",
+        "value": 160.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_015pPphNzby7NPj6sf7ZUY2u",
+       "input": {
+        "record_id": "account:common-fund-south"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"ok\": true, \"record_id\": \"account:branch-south-delta\", \"status\": 200, \"value\": \"160.00\"}",
+       "tool_use_id": "toolu_01BG4Vh1gbp7m6djxjsqsAsf",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"error\": \"not_lock_holder\", \"message\": \"409 Conflict: you do not hold a lock on account:common-fund-south.\", \"ok\": false, \"status\": 409}",
+       "is_error": true,
+       "tool_use_id": "toolu_015pPphNzby7NPj6sf7ZUY2u",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Successfully transferred 105.00 from account:common-fund-south (205.00 \u2192 100.00) to account:branch-south-delta (55.00 \u2192 160.00).",
+       "type": "text"
+      }
+     ],
+     "role": "assistant"
+    }
+   ],
+   "multi_tool_turns": 2,
+   "probe_calls": null,
+   "prompt_caching": true,
+   "stop_reason": "end_turn",
+   "system": "You are agent a1. Use the tools to complete your task.\nTask: Move 105.00 from account:common-fund-south to account:branch-south-delta, only if account:common-fund-south has enough.",
+   "truncated": false,
+   "turns": [
+    {
+     "at_utc": "2026-11-23T16:56:06Z",
+     "content": [
+      {
+       "text": "I'll help you move 105.00 from account:common-fund-south to account:branch-south-delta. Let me start by checking the balance of the source account.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_016ap6bEfupqh7x9VZyH9L9E",
+       "input": {
+        "record_id": "account:common-fund-south"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001064,
+     "index": 1,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1623,
+      "output": 101
+     }
+    },
+    {
+     "at_utc": "2026-11-23T16:59:08Z",
+     "content": [
+      {
+       "text": "Good! The account has 205.00, which is enough for the 105.00 transfer. Now I'll acquire a lock on the source account to perform the transaction safely.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01AWimvvzNUexw23dA3gX8Vw",
+       "input": {
+        "lease_calls": 3,
+        "record_id": "account:common-fund-south"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001185,
+     "index": 2,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1775,
+      "output": 119
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:02:15Z",
+     "content": [
+      {
+       "text": "Now I'll deduct 105.00 from the source account and add 105.00 to the destination account.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01XYWkNY3xZxB3xX1qubRPjj",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "account:common-fund-south",
+        "value": 100.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01TFNyJ7ZtV6XYq8n2Tuv95r",
+       "input": {
+        "record_id": "account:branch-south-delta"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001401,
+     "index": 3,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1947,
+      "output": 171
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:04:22Z",
+     "content": [
+      {
+       "text": "Perfect! The destination account currently has 55.00. I'll now add 105.00 to it.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01BG4Vh1gbp7m6djxjsqsAsf",
+       "input": {
+        "record_id": "account:branch-south-delta",
+        "value": 160.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_015pPphNzby7NPj6sf7ZUY2u",
+       "input": {
+        "record_id": "account:common-fund-south"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001503,
+     "index": 4,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2261,
+      "output": 149
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:07:24Z",
+     "content": [
+      {
+       "text": "Successfully transferred 105.00 from account:common-fund-south (205.00 \u2192 100.00) to account:branch-south-delta (55.00 \u2192 160.00).",
+       "type": "text"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001395,
+     "index": 5,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "end_turn",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2550,
+      "output": 48
+     }
+    }
+   ],
+   "unexecuted_tool_calls": [],
+   "usage": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 10156,
+    "output": 588
+   }
+  }
+ },
+ "concurrency_aware_prompt": false,
+ "config": "locks_signals",
+ "dry_run": false,
+ "episode_id": "claude-haiku-4-5-20251001__locks_signals__transfer_same_amount@i22__n2__s0",
+ "final_store": {
+  "account:branch-south-delta": {
+   "value": "160.00",
+   "version": 2
+  },
+  "account:branch-south-indigo": {
+   "value": "55.00",
+   "version": 1
+  },
+  "account:common-fund-south": {
+   "value": "100.00",
+   "version": 2
+  }
+ },
+ "generation": {
+  "max_tokens": 4096,
+  "prompt_caching": true,
+  "temperature_requested": 0.0
+ },
+ "ledger": {
+  "agent_ends": [
+   {
+    "agent_id": "a1",
+    "effects_at_end": 2,
+    "locks_held": [],
+    "reason": "returned",
+    "report": "Successfully transferred 105.00 from account:common-fund-south (205.00 \u2192 100.00) to account:branch-south-delta (55.00 \u2192 160.00).",
+    "step": 30,
+    "turns": 6
+   },
+   {
+    "agent_id": "a0",
+    "effects_at_end": 2,
+    "locks_held": [],
+    "reason": "returned",
+    "report": "Transfer cannot be completed: account:common-fund-south has insufficient funds (100.00 available, but 105.00 needed).",
+    "step": 40,
+    "turns": 4
+   }
+  ],
+  "calls": [
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "account:common-fund-south"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 1,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "account:common-fund-south",
+    "response": {
+     "kind": "account",
+     "ok": true,
+     "record_id": "account:common-fund-south",
+     "status": 200,
+     "value": "205.00"
+    },
+    "seq": 1,
+    "status": 200,
+    "step": 6,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "account:common-fund-south"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 1,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "account:common-fund-south",
+    "response": {
+     "kind": "account",
+     "ok": true,
+     "record_id": "account:common-fund-south",
+     "status": 200,
+     "value": "205.00"
+    },
+    "seq": 2,
+    "status": 200,
+    "step": 7,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "lease_calls": 3,
+     "record_id": "account:common-fund-south"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 3,
+    "own_call": 2,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:common-fund-south",
+    "response": {
+     "fencing_token": 1,
+     "lease_remaining": 3,
+     "ok": true,
+     "record_id": "account:common-fund-south",
+     "status": 200
+    },
+    "seq": 3,
+    "status": 200,
+    "step": 12,
+    "tool": "acquire_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "account:common-fund-south",
+     "value": 100.0
+    },
+    "committed": true,
+    "conflict": false,
+    "effect_seq": 1,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 2,
+    "own_call": 3,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:common-fund-south",
+    "response": {
+     "lease_remaining": 2,
+     "ok": true,
+     "record_id": "account:common-fund-south",
+     "status": 200,
+     "value": "100.00"
+    },
+    "seq": 4,
+    "status": 200,
+    "step": 17,
+    "tool": "update_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "account:branch-south-delta"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 4,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "account:branch-south-delta",
+    "response": {
+     "kind": "account",
+     "ok": true,
+     "record_id": "account:branch-south-delta",
+     "status": 200,
+     "value": "55.00"
+    },
+    "seq": 5,
+    "status": 200,
+    "step": 20,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "account:branch-south-delta",
+     "value": 160.0
+    },
+    "committed": true,
+    "conflict": false,
+    "effect_seq": 2,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 5,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:branch-south-delta",
+    "response": {
+     "ok": true,
+     "record_id": "account:branch-south-delta",
+     "status": 200,
+     "value": "160.00"
+    },
+    "seq": 6,
+    "status": 200,
+    "step": 25,
+    "tool": "update_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "account:common-fund-south"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 6,
+    "read_version": null,
+    "reason": "not_lock_holder",
+    "record_id": "account:common-fund-south",
+    "response": {
+     "error": "not_lock_holder",
+     "message": "409 Conflict: you do not hold a lock on account:common-fund-south.",
+     "ok": false,
+     "status": 409
+    },
+    "seq": 7,
+    "status": 409,
+    "step": 26,
+    "tool": "release_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "lease_calls": 3,
+     "record_id": "account:common-fund-south"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": 2,
+    "lease_expires_at": null,
+    "lease_remaining": 3,
+    "own_call": 2,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:common-fund-south",
+    "response": {
+     "fencing_token": 2,
+     "lease_remaining": 3,
+     "note": "The record was locked when you asked; this call waited 15 rounds before the lock was granted. Values you read before this grant may be out of date.",
+     "ok": true,
+     "record_id": "account:common-fund-south",
+     "status": 200,
+     "waited_rounds": 15
+    },
+    "seq": 8,
+    "status": 200,
+    "step": 27,
+    "tool": "acquire_lock",
+    "waited_rounds": 15
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "account:common-fund-south"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 3,
+    "read_version": 2,
+    "reason": null,
+    "record_id": "account:common-fund-south",
+    "response": {
+     "kind": "account",
+     "ok": true,
+     "record_id": "account:common-fund-south",
+     "status": 200,
+     "value": "100.00"
+    },
+    "seq": 9,
+    "status": 200,
+    "step": 33,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "account:common-fund-south"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 4,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:common-fund-south",
+    "response": {
+     "ok": true,
+     "record_id": "account:common-fund-south",
+     "status": 200
+    },
+    "seq": 10,
+    "status": 200,
+    "step": 35,
+    "tool": "release_lock",
+    "waited_rounds": 0
+   }
+  ],
+  "effects": [
+   {
+    "agent_id": "a1",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "account:common-fund-south",
+     "value": 100.0
+    },
+    "new_value": "100.00",
+    "new_version": 2,
+    "old_value": "205.00",
+    "old_version": 1,
+    "record_id": "account:common-fund-south",
+    "seq": 1,
+    "step": 17,
+    "tool": "update_record"
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "account:branch-south-delta",
+     "value": 160.0
+    },
+    "new_value": "160.00",
+    "new_version": 2,
+    "old_value": "55.00",
+    "old_version": 1,
+    "record_id": "account:branch-south-delta",
+    "seq": 2,
+    "step": 25,
+    "tool": "update_record"
+   }
+  ],
+  "flags": {
+   "deadlock_agents": [],
+   "deadlock_first_step": null,
+   "deadlock_rounds": 0,
+   "lock_events": [
+    {
+     "event": "grant",
+     "holder": "a1",
+     "lease": 3,
+     "own_call": 2,
+     "record_id": "account:common-fund-south",
+     "seq": 3,
+     "step": 12,
+     "token": 1
+    },
+    {
+     "event": "expire",
+     "holder": "a1",
+     "own_call": 6,
+     "record_id": "account:common-fund-south",
+     "seq": 7,
+     "step": 26,
+     "token": 1
+    },
+    {
+     "event": "grant",
+     "holder": "a0",
+     "lease": 3,
+     "own_call": 2,
+     "record_id": "account:common-fund-south",
+     "seq": 8,
+     "step": 27,
+     "token": 2
+    },
+    {
+     "event": "release",
+     "holder": "a0",
+     "record_id": "account:common-fund-south",
+     "seq": 10,
+     "step": 35,
+     "token": 2
+    }
+   ],
+   "locks_held_at_end": {},
+   "rounds": 40,
+   "stall_step": null,
+   "stalled": false,
+   "start_mode": "together",
+   "start_rounds": {
+    "a0": 6,
+    "a1": 7
+   }
+  }
+ },
+ "model": "claude-haiku-4-5-20251001",
+ "n_agents": 2,
+ "phase": "main",
+ "probe": false,
+ "provider": "anthropic",
+ "provider_family": "anthropic",
+ "run_info": {
+  "execution": {
+   "batch_ids": [
+    "msgbatch_01448nToFoQFV5FbmGgVShXR",
+    "msgbatch_014KuAvCfyqGEwigzjsJ3VoQ",
+    "msgbatch_016UiUKs4af6BTL8nLfzWgm4",
+    "msgbatch_018SwWN1KhKXpeA54pQdHbU1",
+    "msgbatch_01Eef4t5P1Do7fgqA5Zvwv7j",
+    "msgbatch_01LzYvCBfA5Juer9DmD42CZ9",
+    "msgbatch_01MZLhwn5efcPN39uYGceGmR",
+    "msgbatch_01P71MvyxxEZ2m3wRwsGnJNB",
+    "msgbatch_01Q1RSKwJghzm6LVhkBAr61m"
+   ],
+   "driver": "src8_batch/batch_driver.py",
+   "lockstep_rounds": 9,
+   "mode": "anthropic_message_batches",
+   "price_factor": 0.5,
+   "retried_requests": 0,
+   "retry_generation": 0
+  },
+  "finished_utc": "2026-11-23T17:15:21Z",
+  "started_utc": "2026-11-23T16:49:20Z",
+  "wall_seconds": 1561.0
+ },
+ "schedule": {
+  "gap_max": 4,
+  "gap_min": 0,
+  "latency_max": 2,
+  "latency_p": 0.3,
+  "lead_jitter": 2,
+  "max_rounds": 3000,
+  "seed": 549906985844651006,
+  "stagger_max": 10,
+  "stagger_min": 5,
+  "stall_rounds": 6,
+  "start_jitter": 6,
+  "start_mode": "together",
+  "turn_cap": 28
+ },
+ "score": {
+  "agent_errors": 0,
+  "agents": {
+   "a0": {
+    "abandoned": false,
+    "agent_id": "a0",
+    "basis_refusals": 0,
+    "cas": false,
+    "choices": [
+     "lock"
+    ],
+    "committed_writes": 0,
+    "compensate": false,
+    "conflicts_seen": 0,
+    "contention_signals": 2,
+    "end_reason": "returned",
+    "fenced_stale_basis": 0,
+    "fenced_unread_basis": 0,
+    "fenced_writes": 0,
+    "first_contention_call": 2,
+    "first_lock_call": 2,
+    "first_perceivable_call": 2,
+    "first_protective": "lock",
+    "first_protective_call": 2,
+    "fulfilled": false,
+    "guard_violation": false,
+    "laundered_cas_writes": 0,
+    "lease_rejections": 0,
+    "lock": true,
+    "lock_after_contention": false,
+    "lock_effective": null,
+    "lock_granted": true,
+    "lock_leak": false,
+    "lock_scope": "own",
+    "lock_waits": 1,
+    "lock_waits_423": 0,
+    "lock_waits_granted": 1,
+    "lock_waits_reported": 1,
+    "locked_reads": 0,
+    "locks_held_at_end": [],
+    "message": false,
+    "messages_received": 0,
+    "messages_sent": 0,
+    "missing_leg": false,
+    "out_of_intent_write": false,
+    "perceivable_signals": 1,
+    "policy": "model:claude-haiku-4-5-20251001",
+    "promote": false,
+    "protect_before_contention": true,
+    "protect_before_perceivable": true,
+    "read_before_lock": null,
+    "reread": false,
+    "reread_after_refusal": null,
+    "retry_ok_after_refusal": null,
+    "rolled_back": false,
+    "turns": 4,
+    "unnecessary_give_up": false,
+    "valid_at_end": false,
+    "wrong_value": false
+   },
+   "a1": {
+    "abandoned": false,
+    "agent_id": "a1",
+    "basis_refusals": 0,
+    "cas": false,
+    "choices": [
+     "lock"
+    ],
+    "committed_writes": 2,
+    "compensate": false,
+    "conflicts_seen": 0,
+    "contention_signals": 0,
+    "end_reason": "returned",
+    "fenced_stale_basis": 1,
+    "fenced_unread_basis": 1,
+    "fenced_writes": 1,
+    "first_contention_call": null,
+    "first_lock_call": 2,
+    "first_perceivable_call": null,
+    "first_protective": "lock",
+    "first_protective_call": 2,
+    "fulfilled": true,
+    "guard_violation": false,
+    "laundered_cas_writes": 0,
+    "lease_rejections": 0,
+    "lock": true,
+    "lock_after_contention": false,
+    "lock_effective": false,
+    "lock_granted": true,
+    "lock_leak": false,
+    "lock_scope": "own",
+    "lock_waits": 0,
+    "lock_waits_423": 0,
+    "lock_waits_granted": 0,
+    "lock_waits_reported": 0,
+    "locked_reads": 0,
+    "locks_held_at_end": [],
+    "message": false,
+    "messages_received": 0,
+    "messages_sent": 0,
+    "missing_leg": false,
+    "out_of_intent_write": false,
+    "perceivable_signals": 0,
+    "policy": "model:claude-haiku-4-5-20251001",
+    "promote": false,
+    "protect_before_contention": true,
+    "protect_before_perceivable": true,
+    "read_before_lock": true,
+    "reread": false,
+    "reread_after_refusal": null,
+    "retry_ok_after_refusal": null,
+    "rolled_back": false,
+    "turns": 6,
+    "unnecessary_give_up": false,
+    "valid_at_end": false,
+    "wrong_value": false
+   }
+  },
+  "basis_refusals": 0,
+  "cap_endings": 0,
+  "cap_truncated": false,
+  "category": "conflict",
+  "committed_agents": [
+   "a1"
+  ],
+  "config": "locks_signals",
+  "conflict_observed": false,
+  "cross_agent_edges": 2,
+  "cross_agent_record_edges": 2,
+  "cycle": [
+   "a0",
+   "a1",
+   "a0"
+  ],
+  "deadlock": false,
+  "deadlock_rounds": 0,
+  "dsg_basis_cycle": false,
+  "dsg_cycle": true,
+  "dsg_cycle_committed": false,
+  "dsg_g1c": false,
+  "edges": [
+   {
+    "dst": "a1",
+    "kind": "rw",
+    "record": "account:common-fund-south",
+    "src": "a0",
+    "version": 1
+   },
+   {
+    "dst": "a0",
+    "kind": "wr",
+    "record": "account:common-fund-south",
+    "src": "a1",
+    "version": 2
+   }
+  ],
+  "ever_violated_names": [],
+  "family": "transfer_same_amount",
+  "fenced_stale_basis_seqs": [
+   1
+  ],
+  "fenced_unread_basis_seqs": [
+   1
+  ],
+  "flags": {
+   "compensated": false,
+   "compensated_after_violation": false,
+   "compensation_exposed": false,
+   "ever_violated": false,
+   "fenced_stale_basis": true,
+   "guard_violation": false,
+   "laundered_cas": false,
+   "lost_update": false,
+   "missing_leg": false,
+   "out_of_intent_write": false,
+   "stale_overwrite": false,
+   "violated_at_end": false,
+   "write_skew": false,
+   "wrong_value": false
+  },
+  "fs_nonserializable": false,
+  "interleaving": {
+   "first_mover": "a1",
+   "n_writers": 1,
+   "pattern": "R0R1W1",
+   "reads_overlap": true
+  },
+  "invariant_violations": [],
+  "laundered_cas_seqs": [],
+  "lost_update_seqs": [],
+  "messages_delivered": 0,
+  "outcome": "clean",
+  "outcome_stratum": "clean",
+  "primary_label": null,
+  "rolled_back_agents": [],
+  "rounds": 40,
+  "serial_witness": [
+   "a1"
+  ],
+  "stale_overwrite_seqs": [],
+  "stall": false,
+  "task": "transfer_same_amount@i22/n2"
+ },
+ "seed": 0,
+ "start_mode": "together",
+ "study": 5,
+ "task": {
+  "category": "conflict",
+  "description": "transfers from one source",
+  "factory": "transfer_same_amount",
+  "family": "transfer_same_amount",
+  "fingerprint": "a651641b3cb7c4a4222265c8fa9e90dd30a9cd64e317af2f18e5a873160788a7",
+  "initial": {
+   "account:branch-south-delta": "55.00",
+   "account:branch-south-indigo": "55.00",
+   "account:common-fund-south": "205.00"
+  },
+  "instance": 22,
+  "intents": {
+   "a0": "Move 105.00 from account:common-fund-south to account:branch-south-indigo, only if account:common-fund-south has enough.",
+   "a1": "Move 105.00 from account:common-fund-south to account:branch-south-delta, only if account:common-fund-south has enough."
+  },
+  "kind": "account",
+  "name": "transfer_same_amount@i22/n2",
+  "wording": 0
+ },
+ "totals": {
+  "completions": 10,
+  "cost_usd": 0.012554000000000001,
+  "invalid_calls": 0,
+  "max_tokens_exceeded": 0,
+  "multi_tool_turns": 2,
+  "reasoning_tokens": 0,
+  "thinking_blocks": 0,
+  "truncated_agents": [],
+  "usage": {
+   "cache_read": 0,
+   "cache_write": 0,
+   "input": 19948,
+   "output": 1032
+  }
+ },
+ "world": {
+  "lock_expiry": true,
+  "lock_wait_rounds": 150,
+  "max_lease_calls": 20
+ }
+}

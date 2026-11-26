@@ -1,6 +1,6 @@
 # OSF registration records
 
-Studies 1, 2 and 4 were registered on the OSF before their runs; Study 3's registration is retrospective (below). All four registrations are embargoed. This file lets a reader check the
+Studies 1, 2, 4 and 5 were registered on the OSF before their runs; Study 3's registration is retrospective (below). Studies 1 to 4 were filed with an embargo to 2027-11-01; on 2026-11-23 the author asked the OSF to end those embargoes early (the OSF lifts them about 48 hours after the request). Study 5 was filed as a public registration with no embargo. This file lets a reader check the
 timing claims of the paper against the shipped files without the embargo being lifted. Every value below is copied
 from a record kept at the time (source named in each row); nothing here was read from the OSF after the fact, and
 no OSF setting was changed to write it. Reviewers can be given a view-only link to the registrations on request.
@@ -64,7 +64,7 @@ Registered before any paid call; the run script refused to spend until the OSF r
 |---|---|---|
 | registration id | `6asc8` (https://osf.io/6asc8), in OSF project `9qvpt`, OSF Preregistration template | OSF API |
 | date_registered | 2026-11-16T15:31:50Z; archiving finished within a minute; the embargo was approved by the author at about 16:01Z | OSF API; OSF email "Pending Embargo" |
-| record the gate checked | read 2026-11-16T16:02:31Z in the signed-in browser (the registration is embargoed): `archiving` false, `withdrawn` false, no pending approval; saved as `study4/.study4_osf_api.json`, sha256 `7eabf20a85ed0fb601edca963fe1ca213b4b1a95cdb4d23afacd217284dd6a59` | `study4/.study4_registered` |
+| record the gate checked | read 2026-11-16T16:02:31Z in the signed-in browser (the registration was embargoed): `archiving` false, `withdrawn` false, no pending approval; saved as `study4/.study4_osf_api.json`, sha256 `7eabf20a85ed0fb601edca963fe1ca213b4b1a95cdb4d23afacd217284dd6a59` | `study4/.study4_registered` |
 | paid run | started 2026-11-16T16:03:19Z; Anthropic lane ended 21:36:21Z; OpenRouter lane stopped for good 21:46:57Z | `data/results7/study4/run_study4.log`, `study4/STUDY4_RUN_NOTES.md` |
 | embargo end | 2027-11-01 | OSF API |
 | registered text | every form field holds the plan's text for that field; the title and description are the plan's | OSF registration |
@@ -72,12 +72,29 @@ Registered before any paid call; the run script refused to spend until the OSF r
 | frozen code named in the plan | `study4/src7/FREEZE.md` sha256 `a14bba8e0a99ce0918f1a56bbbae2cc926256dd25bd9b25ec7498f8987b0e00e`; `study4/analysis7/analyze7.py` sha256 `eec68bbac58a213230dab31efdbd83222b75d37c0aae499ac02a518b241168cc` (the plan's Freeze table lists 15 files) | the plan's "Freeze" table |
 | frozen files on the OSF | not uploaded to the project; bound by the hashes in the registered Freeze table | `study4/STUDY4_FILING_RECORD.md` |
 
+## Study 5
+
+Registered after its three-agent pilot and before any other paid Study 5 call, the main run's preflight included.
+
+| field | value | source |
+|---|---|---|
+| registration id | `r9fea` (https://osf.io/r9fea), in OSF project `9qvpt`, OSF Preregistration template; filed as a public registration (no embargo) from draft `6b044b1370418f292ac90a87` | OSF API |
+| date_registered | 2026-11-23T14:18:17Z; approved by the author through the OSF admin-approval email | OSF API; OSF email "Pending Registration" |
+| record the gate checked | read 2026-11-23T15:40:30Z in the signed-in browser: `archiving` false, `withdrawn` false, no pending approval; saved as `study5/.study5_osf_api.json`, sha256 `c62a7a7c9f09474ae59dee728988e79cad7bf51867935707c75f0500a1fea396`; marker `study5/.study5_registered` | `study5/.study5_registered` |
+| pilot | before filing: `data/results8/pilot/` (0 of 16 failed episodes for each of GPT-5.5, Gemini 4 Argon and Fable 5; Part B not run) | `data/results8/pilot/pilot_gate.json` |
+| paid run | started 2026-11-23 about 15:42Z; both lanes ended 2026-11-24T01:34Z (exit 0) | `data/results8/study5/run_study5.log` |
+| registered text | the OSF form fields exactly as submitted: `study5/osf_fields_as_filed.json`, sha256 `af489b46355339856118c68980f686b75a3afb1d12c31c2119dd81dc2e4fb1a7` | this artifact |
+| plan text in the artifact | `study5/PREREGISTRATION_STUDY5.md`, sha256 `2aa9a12e092525a737b7d86fb41b6c98f5ecd1f7625abcfc5b21e104fe4351f0` (the plan with the pilot outcome and the filing note added; the form fields above are what the OSF holds) | this artifact |
+| frozen code named in the plan | `study5/src8/FREEZE.md` sha256 `cedd7c073510be87e8effe864313beba91d24aae5a316a292b32cefa76adde1d` | this artifact |
+| frozen files on the OSF | not uploaded to the project; bound by the hashes in the registered Freeze table | registration text |
+| manual interventions | the OpenRouter key's credit limit was raised from $200 to $250 during the run; see `study5/STUDY5_RUN_NOTES.md` and the paper's departures table | `study5/STUDY5_RUN_NOTES.md` |
+
 ## How to check
 
 - `sha256sum preregistration/PREREGISTRATION.md preregistration/PREREGISTRATION_STUDY2.md analysis5/out_study2/eligibility.json src5/FREEZE.md run_conc_study2.sh preregistration/PREREGISTRATION_STUDY3.md study3/src6/FREEZE.md study3/run_conc_study3.sh study3/analysis6/analyze6.py study3/osf_upload/study3_frozen_code_and_plan.zip preregistration/PREREGISTRATION_STUDY4.md study4/src7/FREEZE.md study4/analysis7/analyze7.py study4/.study4_osf_api.json`
   must print the values above.
-- After the embargo ends (2027-11-01), or through a view-only link given on request, the OSF pages show
-  `date_registered` and the registered text, and the project's file list shows the eligibility file's upload time
-  and the OSF-computed sha256.
+- The OSF pages show `date_registered` and the registered text: the first four registrations were filed under an
+  embargo that the author ended in November 2026, and the fifth was public from filing. Through a view-only link
+  given on request, the project's file list also shows the eligibility file's upload time and the OSF-computed sha256.
 - The review build of this artifact replaces the OSF identifiers with a redaction token; the dates, times and hashes
   are unchanged.

@@ -1,0 +1,3 @@
+# Study 5 run notes (manual interventions and anything else the paper must report)
+
+- 2026-11-23 ~17:30Z: OpenRouter API key credit limit raised from $200 (lifetime; $195.54 used, about $4.5 left) to $250, with the author's approval, while the OpenRouter lane ran Gemini's Part A stage 1. No 402 had occurred and no lane was stopped or restarted. The registered OpenRouter cap ($49) and the account balance ($47.05 at the run's start) are unchanged; the key limit is not a registered cap. The run's preflight read the account balance but not the key limit (the Study 4 planning error had the same cause); reported as a deviation of the procedure.

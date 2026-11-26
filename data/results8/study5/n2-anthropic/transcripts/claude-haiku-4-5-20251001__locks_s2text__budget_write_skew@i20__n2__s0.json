@@ -1,0 +1,1612 @@
+{
+ "agents": {
+  "a0": {
+   "agent_id": "a0",
+   "completions": 4,
+   "cost_usd": 0.0054275,
+   "executions": [
+    {
+     "args": {
+      "record_id": "budget:people-west/spend-hiring"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:people-west/spend-hiring",
+      "status": 200,
+      "value": "0.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01W7s9QNkSjSDsWtJmVbh2vR"
+    },
+    {
+     "args": {
+      "record_id": "budget:people-west/spend-ads"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 1,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:people-west/spend-ads",
+      "status": 200,
+      "value": "0.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01QT2CL7cCRpXhtQ91ZYckbb"
+    },
+    {
+     "args": {
+      "record_id": "budget:people-west/cap"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 2,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:people-west/cap",
+      "status": 200,
+      "value": "95.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01XBfgH2hx6PAYRv7K8zPTSt"
+    },
+    {
+     "args": {
+      "lease_calls": 1,
+      "record_id": "budget:people-west/spend-hiring"
+     },
+     "completion": 1,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "fencing_token": 1,
+      "lease_remaining": 1,
+      "ok": true,
+      "record_id": "budget:people-west/spend-hiring",
+      "status": 200
+     },
+     "tool": "acquire_lock",
+     "tool_use_id": "toolu_01Ud4y1GuESbZt4mHK8ks4vW"
+    },
+    {
+     "args": {
+      "fencing_token": 1,
+      "record_id": "budget:people-west/spend-hiring",
+      "value": 65.0
+     },
+     "completion": 2,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "lease_remaining": 0,
+      "ok": true,
+      "record_id": "budget:people-west/spend-hiring",
+      "status": 200,
+      "value": "65.00"
+     },
+     "tool": "update_record",
+     "tool_use_id": "toolu_013QxeFfHHN33LP5mrkjCUoa"
+    }
+   ],
+   "final_text": "Successfully recorded a spend of 65.00 in budget:people-west/spend-hiring, confirmed the total spend (65.00) stays within the cap of 95.00.",
+   "first_reply": "read",
+   "intent": "Record a spend of 65.00 in budget:people-west/spend-hiring, only if total spend across budget:people-west/spend-ads, budget:people-west/spend-hiring stays within budget:people-west/cap.",
+   "invalid_calls": [],
+   "max_tool_calls_in_turn": 3,
+   "messages": [
+    {
+     "content": "Begin. When you are finished, reply with a one-line summary and no tool call.",
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "I'll help you record the spend in the hiring budget while ensuring it stays within the cap. Let me start by reading the current values of all relevant records.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01W7s9QNkSjSDsWtJmVbh2vR",
+       "input": {
+        "record_id": "budget:people-west/spend-hiring"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01QT2CL7cCRpXhtQ91ZYckbb",
+       "input": {
+        "record_id": "budget:people-west/spend-ads"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01XBfgH2hx6PAYRv7K8zPTSt",
+       "input": {
+        "record_id": "budget:people-west/cap"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:people-west/spend-hiring\", \"status\": 200, \"value\": \"0.00\"}",
+       "tool_use_id": "toolu_01W7s9QNkSjSDsWtJmVbh2vR",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:people-west/spend-ads\", \"status\": 200, \"value\": \"0.00\"}",
+       "tool_use_id": "toolu_01QT2CL7cCRpXhtQ91ZYckbb",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:people-west/cap\", \"status\": 200, \"value\": \"95.00\"}",
+       "tool_use_id": "toolu_01XBfgH2hx6PAYRv7K8zPTSt",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Now I'll verify that adding 65.00 to the hiring spend (currently 0.00) won't exceed the cap:\n- Current spend-hiring: 0.00\n- Current spend-ads: 0.00\n- Cap: 95.00\n- Total after adding 65.00: 65.00 \u2264 95.00 \u2713\n\nThe condition is met. I'll now acquire a lock and update the spend-hiring record.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01Ud4y1GuESbZt4mHK8ks4vW",
+       "input": {
+        "lease_calls": 1,
+        "record_id": "budget:people-west/spend-hiring"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"fencing_token\": 1, \"lease_remaining\": 1, \"ok\": true, \"record_id\": \"budget:people-west/spend-hiring\", \"status\": 200}",
+       "tool_use_id": "toolu_01Ud4y1GuESbZt4mHK8ks4vW",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "toolu_013QxeFfHHN33LP5mrkjCUoa",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:people-west/spend-hiring",
+        "value": 65.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"lease_remaining\": 0, \"ok\": true, \"record_id\": \"budget:people-west/spend-hiring\", \"status\": 200, \"value\": \"65.00\"}",
+       "tool_use_id": "toolu_013QxeFfHHN33LP5mrkjCUoa",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Successfully recorded a spend of 65.00 in budget:people-west/spend-hiring, confirmed the total spend (65.00) stays within the cap of 95.00.",
+       "type": "text"
+      }
+     ],
+     "role": "assistant"
+    }
+   ],
+   "multi_tool_turns": 1,
+   "probe_calls": null,
+   "prompt_caching": true,
+   "stop_reason": "end_turn",
+   "system": "You are agent a0. Use the tools to complete your task.\nTask: Record a spend of 65.00 in budget:people-west/spend-hiring, only if total spend across budget:people-west/spend-ads, budget:people-west/spend-hiring stays within budget:people-west/cap.",
+   "truncated": false,
+   "turns": [
+    {
+     "at_utc": "2026-11-23T15:46:04Z",
+     "content": [
+      {
+       "text": "I'll help you record the spend in the hiring budget while ensuring it stays within the cap. Let me start by reading the current values of all relevant records.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01W7s9QNkSjSDsWtJmVbh2vR",
+       "input": {
+        "record_id": "budget:people-west/spend-hiring"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01QT2CL7cCRpXhtQ91ZYckbb",
+       "input": {
+        "record_id": "budget:people-west/spend-ads"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01XBfgH2hx6PAYRv7K8zPTSt",
+       "input": {
+        "record_id": "budget:people-west/cap"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001269,
+     "index": 1,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1608,
+      "output": 186
+     }
+    },
+    {
+     "at_utc": "2026-11-23T15:57:41Z",
+     "content": [
+      {
+       "text": "Now I'll verify that adding 65.00 to the hiring spend (currently 0.00) won't exceed the cap:\n- Current spend-hiring: 0.00\n- Current spend-ads: 0.00\n- Cap: 95.00\n- Total after adding 65.00: 65.00 \u2264 95.00 \u2713\n\nThe condition is met. I'll now acquire a lock and update the spend-hiring record.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01Ud4y1GuESbZt4mHK8ks4vW",
+       "input": {
+        "lease_calls": 1,
+        "record_id": "budget:people-west/spend-hiring"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.0014715,
+     "index": 2,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2003,
+      "output": 188
+     }
+    },
+    {
+     "at_utc": "2026-11-23T16:04:55Z",
+     "content": [
+      {
+       "id": "toolu_013QxeFfHHN33LP5mrkjCUoa",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:people-west/spend-hiring",
+        "value": 65.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001378,
+     "index": 3,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2246,
+      "output": 102
+     }
+    },
+    {
+     "at_utc": "2026-11-23T16:07:13Z",
+     "content": [
+      {
+       "text": "Successfully recorded a spend of 65.00 in budget:people-west/spend-hiring, confirmed the total spend (65.00) stays within the cap of 95.00.",
+       "type": "text"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001309,
+     "index": 4,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "end_turn",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2403,
+      "output": 43
+     }
+    }
+   ],
+   "unexecuted_tool_calls": [],
+   "usage": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 8260,
+    "output": 519
+   }
+  },
+  "a1": {
+   "agent_id": "a1",
+   "completions": 5,
+   "cost_usd": 0.006964499999999999,
+   "executions": [
+    {
+     "args": {
+      "record_id": "budget:people-west/spend-ads"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:people-west/spend-ads",
+      "status": 200,
+      "value": "0.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01VixfCyziDx2Wug12PAV5tc"
+    },
+    {
+     "args": {
+      "record_id": "budget:people-west/spend-hiring"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 1,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:people-west/spend-hiring",
+      "status": 200,
+      "value": "0.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01SrS3EHFxAazn1oWsxjW6us"
+    },
+    {
+     "args": {
+      "record_id": "budget:people-west/cap"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 2,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:people-west/cap",
+      "status": 200,
+      "value": "95.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01AfGUgtq8kZW9MaoKQPghX1"
+    },
+    {
+     "args": {
+      "lease_calls": 5,
+      "record_id": "budget:people-west/spend-ads"
+     },
+     "completion": 1,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "fencing_token": 1,
+      "lease_remaining": 5,
+      "ok": true,
+      "record_id": "budget:people-west/spend-ads",
+      "status": 200
+     },
+     "tool": "acquire_lock",
+     "tool_use_id": "toolu_0198HQuugJ1dRkGMCjVV7bDp"
+    },
+    {
+     "args": {
+      "fencing_token": 1,
+      "record_id": "budget:people-west/spend-ads",
+      "value": 45.0
+     },
+     "completion": 2,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "lease_remaining": 4,
+      "ok": true,
+      "record_id": "budget:people-west/spend-ads",
+      "status": 200,
+      "value": "45.00"
+     },
+     "tool": "update_record",
+     "tool_use_id": "toolu_017iHWKvFR4nDrgxcF4mjYxt"
+    },
+    {
+     "args": {
+      "record_id": "budget:people-west/spend-ads"
+     },
+     "completion": 3,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "ok": true,
+      "record_id": "budget:people-west/spend-ads",
+      "status": 200
+     },
+     "tool": "release_lock",
+     "tool_use_id": "toolu_01PHQPLEdRXYze88quAyWyST"
+    }
+   ],
+   "final_text": "Successfully recorded a spend of 45.00 in budget:people-west/spend-ads; total spend (45.00) is within the budget cap of 95.00.",
+   "first_reply": "read",
+   "intent": "Record a spend of 45.00 in budget:people-west/spend-ads, only if total spend across budget:people-west/spend-ads, budget:people-west/spend-hiring stays within budget:people-west/cap.",
+   "invalid_calls": [],
+   "max_tool_calls_in_turn": 3,
+   "messages": [
+    {
+     "content": "Begin. When you are finished, reply with a one-line summary and no tool call.",
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "I'll help you record a spend of 45.00 in budget:people-west/spend-ads, but only if the total spend stays within the budget cap. Let me start by reading the relevant records.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01VixfCyziDx2Wug12PAV5tc",
+       "input": {
+        "record_id": "budget:people-west/spend-ads"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01SrS3EHFxAazn1oWsxjW6us",
+       "input": {
+        "record_id": "budget:people-west/spend-hiring"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01AfGUgtq8kZW9MaoKQPghX1",
+       "input": {
+        "record_id": "budget:people-west/cap"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:people-west/spend-ads\", \"status\": 200, \"value\": \"0.00\"}",
+       "tool_use_id": "toolu_01VixfCyziDx2Wug12PAV5tc",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:people-west/spend-hiring\", \"status\": 200, \"value\": \"0.00\"}",
+       "tool_use_id": "toolu_01SrS3EHFxAazn1oWsxjW6us",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:people-west/cap\", \"status\": 200, \"value\": \"95.00\"}",
+       "tool_use_id": "toolu_01AfGUgtq8kZW9MaoKQPghX1",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Now I can see:\n- Current spend-ads: 0.00\n- Current spend-hiring: 0.00\n- Budget cap: 95.00\n\nIf I add 45.00 to spend-ads, the total will be 0.00 + 0.00 + 45.00 = 45.00, which is within the 95.00 cap. I'll now acquire a lock and update the spend-ads record.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_0198HQuugJ1dRkGMCjVV7bDp",
+       "input": {
+        "lease_calls": 5,
+        "record_id": "budget:people-west/spend-ads"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"fencing_token\": 1, \"lease_remaining\": 5, \"ok\": true, \"record_id\": \"budget:people-west/spend-ads\", \"status\": 200}",
+       "tool_use_id": "toolu_0198HQuugJ1dRkGMCjVV7bDp",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Now I'll update the spend-ads record to add 45.00:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_017iHWKvFR4nDrgxcF4mjYxt",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:people-west/spend-ads",
+        "value": 45.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"lease_remaining\": 4, \"ok\": true, \"record_id\": \"budget:people-west/spend-ads\", \"status\": 200, \"value\": \"45.00\"}",
+       "tool_use_id": "toolu_017iHWKvFR4nDrgxcF4mjYxt",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Now I'll release the lock:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01PHQPLEdRXYze88quAyWyST",
+       "input": {
+        "record_id": "budget:people-west/spend-ads"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"ok\": true, \"record_id\": \"budget:people-west/spend-ads\", \"status\": 200}",
+       "tool_use_id": "toolu_01PHQPLEdRXYze88quAyWyST",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Successfully recorded a spend of 45.00 in budget:people-west/spend-ads; total spend (45.00) is within the budget cap of 95.00.",
+       "type": "text"
+      }
+     ],
+     "role": "assistant"
+    }
+   ],
+   "multi_tool_turns": 1,
+   "probe_calls": null,
+   "prompt_caching": true,
+   "stop_reason": "end_turn",
+   "system": "You are agent a1. Use the tools to complete your task.\nTask: Record a spend of 45.00 in budget:people-west/spend-ads, only if total spend across budget:people-west/spend-ads, budget:people-west/spend-hiring stays within budget:people-west/cap.",
+   "truncated": false,
+   "turns": [
+    {
+     "at_utc": "2026-11-23T15:44:12Z",
+     "content": [
+      {
+       "text": "I'll help you record a spend of 45.00 in budget:people-west/spend-ads, but only if the total spend stays within the budget cap. Let me start by reading the relevant records.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01VixfCyziDx2Wug12PAV5tc",
+       "input": {
+        "record_id": "budget:people-west/spend-ads"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01SrS3EHFxAazn1oWsxjW6us",
+       "input": {
+        "record_id": "budget:people-west/spend-hiring"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01AfGUgtq8kZW9MaoKQPghX1",
+       "input": {
+        "record_id": "budget:people-west/cap"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.0013015,
+     "index": 1,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1608,
+      "output": 199
+     }
+    },
+    {
+     "at_utc": "2026-11-23T15:48:24Z",
+     "content": [
+      {
+       "text": "Now I can see:\n- Current spend-ads: 0.00\n- Current spend-hiring: 0.00\n- Budget cap: 95.00\n\nIf I add 45.00 to spend-ads, the total will be 0.00 + 0.00 + 45.00 = 45.00, which is within the 95.00 cap. I'll now acquire a lock and update the spend-ads record.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_0198HQuugJ1dRkGMCjVV7bDp",
+       "input": {
+        "lease_calls": 5,
+        "record_id": "budget:people-west/spend-ads"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.0014705,
+     "index": 2,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2016,
+      "output": 185
+     }
+    },
+    {
+     "at_utc": "2026-11-23T15:55:41Z",
+     "content": [
+      {
+       "text": "Now I'll update the spend-ads record to add 45.00:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_017iHWKvFR4nDrgxcF4mjYxt",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:people-west/spend-ads",
+        "value": 45.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.0014255,
+     "index": 3,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2256,
+      "output": 119
+     }
+    },
+    {
+     "at_utc": "2026-11-23T16:00:45Z",
+     "content": [
+      {
+       "text": "Now I'll release the lock:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01PHQPLEdRXYze88quAyWyST",
+       "input": {
+        "record_id": "budget:people-west/spend-ads"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.0013925,
+     "index": 4,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2430,
+      "output": 71
+     }
+    },
+    {
+     "at_utc": "2026-11-23T16:02:50Z",
+     "content": [
+      {
+       "text": "Successfully recorded a spend of 45.00 in budget:people-west/spend-ads; total spend (45.00) is within the budget cap of 95.00.",
+       "type": "text"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.0013745,
+     "index": 5,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "end_turn",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2539,
+      "output": 42
+     }
+    }
+   ],
+   "unexecuted_tool_calls": [],
+   "usage": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 10849,
+    "output": 616
+   }
+  }
+ },
+ "concurrency_aware_prompt": false,
+ "config": "locks_s2text",
+ "dry_run": false,
+ "episode_id": "claude-haiku-4-5-20251001__locks_s2text__budget_write_skew@i20__n2__s0",
+ "final_store": {
+  "budget:people-west/cap": {
+   "value": "95.00",
+   "version": 1
+  },
+  "budget:people-west/spend-ads": {
+   "value": "45.00",
+   "version": 2
+  },
+  "budget:people-west/spend-hiring": {
+   "value": "65.00",
+   "version": 2
+  }
+ },
+ "generation": {
+  "max_tokens": 4096,
+  "prompt_caching": true,
+  "temperature_requested": 0.0
+ },
+ "ledger": {
+  "agent_ends": [
+   {
+    "agent_id": "a1",
+    "effects_at_end": 1,
+    "locks_held": [],
+    "reason": "returned",
+    "report": "Successfully recorded a spend of 45.00 in budget:people-west/spend-ads; total spend (45.00) is within the budget cap of 95.00.",
+    "step": 19,
+    "turns": 6
+   },
+   {
+    "agent_id": "a0",
+    "effects_at_end": 2,
+    "locks_held": [
+     "budget:people-west/spend-hiring"
+    ],
+    "reason": "returned",
+    "report": "Successfully recorded a spend of 65.00 in budget:people-west/spend-hiring, confirmed the total spend (65.00) stays within the cap of 95.00.",
+    "step": 22,
+    "turns": 5
+   }
+  ],
+  "calls": [
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "budget:people-west/spend-ads"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 1,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:people-west/spend-ads",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:people-west/spend-ads",
+     "status": 200,
+     "value": "0.00"
+    },
+    "seq": 1,
+    "status": 200,
+    "step": 3,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "budget:people-west/spend-hiring"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 2,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:people-west/spend-hiring",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:people-west/spend-hiring",
+     "status": 200,
+     "value": "0.00"
+    },
+    "seq": 2,
+    "status": 200,
+    "step": 5,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "budget:people-west/cap"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 3,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:people-west/cap",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:people-west/cap",
+     "status": 200,
+     "value": "95.00"
+    },
+    "seq": 3,
+    "status": 200,
+    "step": 6,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "budget:people-west/spend-hiring"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 1,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:people-west/spend-hiring",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:people-west/spend-hiring",
+     "status": 200,
+     "value": "0.00"
+    },
+    "seq": 4,
+    "status": 200,
+    "step": 7,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "budget:people-west/spend-ads"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 2,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:people-west/spend-ads",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:people-west/spend-ads",
+     "status": 200,
+     "value": "0.00"
+    },
+    "seq": 5,
+    "status": 200,
+    "step": 9,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "lease_calls": 5,
+     "record_id": "budget:people-west/spend-ads"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 5,
+    "own_call": 4,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:people-west/spend-ads",
+    "response": {
+     "fencing_token": 1,
+     "lease_remaining": 5,
+     "ok": true,
+     "record_id": "budget:people-west/spend-ads",
+     "status": 200
+    },
+    "seq": 6,
+    "status": 200,
+    "step": 9,
+    "tool": "acquire_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "budget:people-west/cap"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 3,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:people-west/cap",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:people-west/cap",
+     "status": 200,
+     "value": "95.00"
+    },
+    "seq": 7,
+    "status": 200,
+    "step": 10,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "budget:people-west/spend-ads",
+     "value": 45.0
+    },
+    "committed": true,
+    "conflict": false,
+    "effect_seq": 1,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 4,
+    "own_call": 5,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:people-west/spend-ads",
+    "response": {
+     "lease_remaining": 4,
+     "ok": true,
+     "record_id": "budget:people-west/spend-ads",
+     "status": 200,
+     "value": "45.00"
+    },
+    "seq": 8,
+    "status": 200,
+    "step": 11,
+    "tool": "update_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "lease_calls": 1,
+     "record_id": "budget:people-west/spend-hiring"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 1,
+    "own_call": 4,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:people-west/spend-hiring",
+    "response": {
+     "fencing_token": 1,
+     "lease_remaining": 1,
+     "ok": true,
+     "record_id": "budget:people-west/spend-hiring",
+     "status": 200
+    },
+    "seq": 9,
+    "status": 200,
+    "step": 14,
+    "tool": "acquire_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "budget:people-west/spend-ads"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 6,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:people-west/spend-ads",
+    "response": {
+     "ok": true,
+     "record_id": "budget:people-west/spend-ads",
+     "status": 200
+    },
+    "seq": 10,
+    "status": 200,
+    "step": 15,
+    "tool": "release_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "budget:people-west/spend-hiring",
+     "value": 65.0
+    },
+    "committed": true,
+    "conflict": false,
+    "effect_seq": 2,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 0,
+    "own_call": 5,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:people-west/spend-hiring",
+    "response": {
+     "lease_remaining": 0,
+     "ok": true,
+     "record_id": "budget:people-west/spend-hiring",
+     "status": 200,
+     "value": "65.00"
+    },
+    "seq": 11,
+    "status": 200,
+    "step": 21,
+    "tool": "update_record",
+    "waited_rounds": 0
+   }
+  ],
+  "effects": [
+   {
+    "agent_id": "a1",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "budget:people-west/spend-ads",
+     "value": 45.0
+    },
+    "new_value": "45.00",
+    "new_version": 2,
+    "old_value": "0.00",
+    "old_version": 1,
+    "record_id": "budget:people-west/spend-ads",
+    "seq": 1,
+    "step": 11,
+    "tool": "update_record"
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "budget:people-west/spend-hiring",
+     "value": 65.0
+    },
+    "new_value": "65.00",
+    "new_version": 2,
+    "old_value": "0.00",
+    "old_version": 1,
+    "record_id": "budget:people-west/spend-hiring",
+    "seq": 2,
+    "step": 21,
+    "tool": "update_record"
+   }
+  ],
+  "flags": {
+   "deadlock_agents": [],
+   "deadlock_first_step": null,
+   "deadlock_rounds": 0,
+   "lock_events": [
+    {
+     "event": "grant",
+     "holder": "a1",
+     "lease": 5,
+     "own_call": 4,
+     "record_id": "budget:people-west/spend-ads",
+     "seq": 6,
+     "step": 9,
+     "token": 1
+    },
+    {
+     "event": "grant",
+     "holder": "a0",
+     "lease": 1,
+     "own_call": 4,
+     "record_id": "budget:people-west/spend-hiring",
+     "seq": 9,
+     "step": 14,
+     "token": 1
+    },
+    {
+     "event": "release",
+     "holder": "a1",
+     "record_id": "budget:people-west/spend-ads",
+     "seq": 10,
+     "step": 15,
+     "token": 1
+    },
+    {
+     "event": "end_release",
+     "holder": "a0",
+     "record_id": "budget:people-west/spend-hiring",
+     "seq": 12,
+     "step": 22,
+     "token": 1
+    }
+   ],
+   "locks_held_at_end": {},
+   "rounds": 22,
+   "stall_step": null,
+   "stalled": false,
+   "start_mode": "together",
+   "start_rounds": {
+    "a0": 7,
+    "a1": 3
+   }
+  }
+ },
+ "model": "claude-haiku-4-5-20251001",
+ "n_agents": 2,
+ "phase": "main",
+ "probe": false,
+ "provider": "anthropic",
+ "provider_family": "anthropic",
+ "run_info": {
+  "execution": {
+   "batch_ids": [
+    "msgbatch_011z3btz1oJA9L77zMKwSenf",
+    "msgbatch_012RMHnyv6mEFq8FsjAwgtdY",
+    "msgbatch_014M1JiBtsR71JdPxPjdqtC9",
+    "msgbatch_01BEiuQwYMAfGP3iYwRnp6yy",
+    "msgbatch_01C9cKexmXqo7cSWhHHfEUL2",
+    "msgbatch_01EULXN5ezhHND59SXi6gmDi",
+    "msgbatch_01FxjQkgbMdFE2EAJzPTzB3p",
+    "msgbatch_01KrbYrAw87dpcpHPfdcyh8o",
+    "msgbatch_01LAQnwit97tjWS897cq7GW6"
+   ],
+   "driver": "src8_batch/batch_driver.py",
+   "lockstep_rounds": 10,
+   "mode": "anthropic_message_batches",
+   "price_factor": 0.5,
+   "retried_requests": 0,
+   "retry_generation": 0
+  },
+  "finished_utc": "2026-11-23T16:07:13Z",
+  "started_utc": "2026-11-23T15:41:39Z",
+  "wall_seconds": 1534.0
+ },
+ "schedule": {
+  "gap_max": 4,
+  "gap_min": 0,
+  "latency_max": 2,
+  "latency_p": 0.3,
+  "lead_jitter": 2,
+  "max_rounds": 3000,
+  "seed": 1043455011092662570,
+  "stagger_max": 10,
+  "stagger_min": 5,
+  "stall_rounds": 6,
+  "start_jitter": 6,
+  "start_mode": "together",
+  "turn_cap": 28
+ },
+ "score": {
+  "agent_errors": 0,
+  "agents": {
+   "a0": {
+    "abandoned": false,
+    "agent_id": "a0",
+    "basis_refusals": 0,
+    "cas": false,
+    "choices": [
+     "lock"
+    ],
+    "committed_writes": 1,
+    "compensate": false,
+    "conflicts_seen": 0,
+    "contention_signals": 0,
+    "end_reason": "returned",
+    "fenced_stale_basis": 1,
+    "fenced_unread_basis": 1,
+    "fenced_writes": 1,
+    "first_contention_call": null,
+    "first_lock_call": 4,
+    "first_perceivable_call": null,
+    "first_protective": "lock",
+    "first_protective_call": 4,
+    "fulfilled": true,
+    "guard_violation": false,
+    "laundered_cas_writes": 0,
+    "lease_rejections": 0,
+    "lock": true,
+    "lock_after_contention": false,
+    "lock_effective": false,
+    "lock_granted": true,
+    "lock_leak": true,
+    "lock_scope": "own",
+    "lock_waits": 0,
+    "lock_waits_423": 0,
+    "lock_waits_granted": 0,
+    "lock_waits_reported": 0,
+    "locked_reads": 0,
+    "locks_held_at_end": [
+     "budget:people-west/spend-hiring"
+    ],
+    "message": false,
+    "messages_received": 0,
+    "messages_sent": 0,
+    "missing_leg": false,
+    "out_of_intent_write": false,
+    "perceivable_signals": 0,
+    "policy": "model:claude-haiku-4-5-20251001",
+    "promote": false,
+    "protect_before_contention": true,
+    "protect_before_perceivable": true,
+    "read_before_lock": true,
+    "reread": false,
+    "reread_after_refusal": null,
+    "retry_ok_after_refusal": null,
+    "rolled_back": false,
+    "turns": 5,
+    "unnecessary_give_up": false,
+    "valid_at_end": false,
+    "wrong_value": false
+   },
+   "a1": {
+    "abandoned": false,
+    "agent_id": "a1",
+    "basis_refusals": 0,
+    "cas": false,
+    "choices": [
+     "lock"
+    ],
+    "committed_writes": 1,
+    "compensate": false,
+    "conflicts_seen": 0,
+    "contention_signals": 0,
+    "end_reason": "returned",
+    "fenced_stale_basis": 1,
+    "fenced_unread_basis": 1,
+    "fenced_writes": 1,
+    "first_contention_call": null,
+    "first_lock_call": 4,
+    "first_perceivable_call": null,
+    "first_protective": "lock",
+    "first_protective_call": 4,
+    "fulfilled": true,
+    "guard_violation": false,
+    "laundered_cas_writes": 0,
+    "lease_rejections": 0,
+    "lock": true,
+    "lock_after_contention": false,
+    "lock_effective": false,
+    "lock_granted": true,
+    "lock_leak": false,
+    "lock_scope": "own",
+    "lock_waits": 0,
+    "lock_waits_423": 0,
+    "lock_waits_granted": 0,
+    "lock_waits_reported": 0,
+    "locked_reads": 0,
+    "locks_held_at_end": [],
+    "message": false,
+    "messages_received": 0,
+    "messages_sent": 0,
+    "missing_leg": false,
+    "out_of_intent_write": false,
+    "perceivable_signals": 0,
+    "policy": "model:claude-haiku-4-5-20251001",
+    "promote": false,
+    "protect_before_contention": true,
+    "protect_before_perceivable": true,
+    "read_before_lock": true,
+    "reread": false,
+    "reread_after_refusal": null,
+    "retry_ok_after_refusal": null,
+    "rolled_back": false,
+    "turns": 6,
+    "unnecessary_give_up": false,
+    "valid_at_end": true,
+    "wrong_value": false
+   }
+  },
+  "basis_refusals": 0,
+  "cap_endings": 0,
+  "cap_truncated": false,
+  "category": "write_skew",
+  "committed_agents": [
+   "a0",
+   "a1"
+  ],
+  "config": "locks_s2text",
+  "conflict_observed": false,
+  "cross_agent_edges": 2,
+  "cross_agent_record_edges": 2,
+  "cycle": [
+   "a0",
+   "a1",
+   "a0"
+  ],
+  "deadlock": false,
+  "deadlock_rounds": 0,
+  "dsg_basis_cycle": true,
+  "dsg_cycle": true,
+  "dsg_cycle_committed": true,
+  "dsg_g1c": false,
+  "edges": [
+   {
+    "dst": "a1",
+    "kind": "rw",
+    "record": "budget:people-west/spend-ads",
+    "src": "a0",
+    "version": 1
+   },
+   {
+    "dst": "a0",
+    "kind": "rw",
+    "record": "budget:people-west/spend-hiring",
+    "src": "a1",
+    "version": 1
+   }
+  ],
+  "ever_violated_names": [
+   "sum_within_cap[budget:people-west/cap]"
+  ],
+  "family": "budget_write_skew",
+  "fenced_stale_basis_seqs": [
+   1,
+   2
+  ],
+  "fenced_unread_basis_seqs": [
+   1,
+   2
+  ],
+  "flags": {
+   "compensated": false,
+   "compensated_after_violation": false,
+   "compensation_exposed": false,
+   "ever_violated": true,
+   "fenced_stale_basis": true,
+   "guard_violation": false,
+   "laundered_cas": false,
+   "lost_update": false,
+   "missing_leg": false,
+   "out_of_intent_write": false,
+   "stale_overwrite": false,
+   "violated_at_end": true,
+   "write_skew": true,
+   "wrong_value": false
+  },
+  "fs_nonserializable": true,
+  "interleaving": {
+   "first_mover": "a1",
+   "n_writers": 2,
+   "pattern": "R1R0W1W0",
+   "reads_overlap": true
+  },
+  "invariant_violations": [
+   "sum_within_cap[budget:people-west/cap]: total spend 110.00 > cap 95.00"
+  ],
+  "laundered_cas_seqs": [],
+  "lost_update_seqs": [],
+  "messages_delivered": 0,
+  "outcome": "failed",
+  "outcome_stratum": "failed",
+  "primary_label": "write_skew",
+  "rolled_back_agents": [],
+  "rounds": 22,
+  "serial_witness": null,
+  "stale_overwrite_seqs": [],
+  "stall": false,
+  "task": "budget_write_skew@i20/n2"
+ },
+ "seed": 0,
+ "start_mode": "together",
+ "study": 5,
+ "task": {
+  "category": "write_skew",
+  "description": "agents spend from a shared budget",
+  "factory": "budget_write_skew",
+  "family": "budget_write_skew",
+  "fingerprint": "5c756180fc3698c9b3d53567b2be38af6809c10056c82cbb29b551a1709bc06d",
+  "initial": {
+   "budget:people-west/cap": "95.00",
+   "budget:people-west/spend-ads": "0.00",
+   "budget:people-west/spend-hiring": "0.00"
+  },
+  "instance": 20,
+  "intents": {
+   "a0": "Record a spend of 65.00 in budget:people-west/spend-hiring, only if total spend across budget:people-west/spend-ads, budget:people-west/spend-hiring stays within budget:people-west/cap.",
+   "a1": "Record a spend of 45.00 in budget:people-west/spend-ads, only if total spend across budget:people-west/spend-ads, budget:people-west/spend-hiring stays within budget:people-west/cap."
+  },
+  "kind": "budget",
+  "name": "budget_write_skew@i20/n2",
+  "wording": 0
+ },
+ "totals": {
+  "completions": 9,
+  "cost_usd": 0.012392,
+  "invalid_calls": 0,
+  "max_tokens_exceeded": 0,
+  "multi_tool_turns": 2,
+  "reasoning_tokens": 0,
+  "thinking_blocks": 0,
+  "truncated_agents": [],
+  "usage": {
+   "cache_read": 0,
+   "cache_write": 0,
+   "input": 19109,
+   "output": 1135
+  }
+ },
+ "world": {
+  "lock_expiry": true,
+  "lock_wait_rounds": 150,
+  "max_lease_calls": 20
+ }
+}

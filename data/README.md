@@ -2,6 +2,18 @@
 
 Licence: **CC BY 4.0** for the instances, transcripts (ledgers included), result CSVs and logs, as stated in the registrations (`LICENSE.txt`). Model outputs inside the transcripts remain subject to the providers' terms (Anthropic, OpenAI and Alibaba Qwen through OpenRouter, Google Gemini); the Qwen model licence applies to Qwen outputs. The CC BY 4.0 terms govern; the data are intended for research use. The records are synthetic (generated names and numbers): no personal data.
 
+## Study 5 (`results8/study5/`, `results8/pilot/`)
+
+The paid run of 2026-11-23 to 24 (registered plan: https://osf.io/r9fea, `../study5/PREREGISTRATION_STUDY5.md`).
+`pilot/`: the three-agent pilot run before the registration was filed (GPT-5.5, Gemini 4 Argon and Fable 5, 16
+episodes each under `locks_s2text`; excluded from every analysis). `study5/`: the main run, one directory per provider
+lane as written by `../study5/run_conc_study5.sh`: `n2-anthropic/` (Haiku 4.5 and Sonnet 5, 640 each; Message Batches)
+and `n2-openrouter/` (Qwen3.6-27B 640, pinned to Alibaba; Gemini 4 Argon 128 and GPT-5.5 124 under `locks_s2text`
+only, after which the registered stage rule stopped them), each with `transcripts/`, `results.csv` and `spend.jsonl`.
+Also `run_study5.log`, `lane_<provider>.log`, `blocks.jsonl`, `floor_gate.json`, `feasibility.jsonl`, `validity/`,
+`preflight/` and `openrouter_balance.jsonl` (its `raw` provider response was removed). Not shipped: `batch_state/`
+and `held_for_pair/`, the dry-run transcripts, and the run's empty `summary.md`.
+
 ## Study 4 (`results7/study4/`)
 
 The paid run of 2026-11-16 (registered plan: https://osf.io/6asc8, `../study4/PREREGISTRATION_STUDY4.md`). One

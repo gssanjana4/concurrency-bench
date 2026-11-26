@@ -1,0 +1,1584 @@
+{
+ "agents": {
+  "a0": {
+   "agent_id": "a0",
+   "completions": 5,
+   "cost_usd": 0.007086,
+   "executions": [
+    {
+     "args": {
+      "record_id": "account:common-harbor-heron"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 2,
+     "response": {
+      "kind": "account",
+      "ok": true,
+      "record_id": "account:common-harbor-heron",
+      "status": 200,
+      "value": "40.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01APaJZR8FmMMkREoXLAua1s"
+    },
+    {
+     "args": {
+      "record_id": "account:common-harbor-juniper"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 1,
+     "queue_len": 2,
+     "response": {
+      "kind": "account",
+      "locked": true,
+      "ok": true,
+      "record_id": "account:common-harbor-juniper",
+      "status": 200,
+      "value": "40.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_011tzRbjhsPcWCC37A3Mw1Qa"
+    },
+    {
+     "args": {
+      "lease_calls": 5,
+      "record_id": "account:common-harbor-heron"
+     },
+     "completion": 1,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "fencing_token": 1,
+      "lease_remaining": 5,
+      "ok": true,
+      "record_id": "account:common-harbor-heron",
+      "status": 200
+     },
+     "tool": "acquire_lock",
+     "tool_use_id": "toolu_01MySc2AKVZLDbynzkRaZjoT"
+    },
+    {
+     "args": {
+      "fencing_token": 1,
+      "record_id": "account:common-harbor-heron",
+      "value": -30.0
+     },
+     "completion": 2,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "lease_remaining": 4,
+      "ok": true,
+      "record_id": "account:common-harbor-heron",
+      "status": 200,
+      "value": "-30.00"
+     },
+     "tool": "update_record",
+     "tool_use_id": "toolu_01Q7ahjLSSE8hbRNeDu11j2s"
+    },
+    {
+     "args": {
+      "record_id": "account:common-harbor-heron"
+     },
+     "completion": 3,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "ok": true,
+      "record_id": "account:common-harbor-heron",
+      "status": 200
+     },
+     "tool": "release_lock",
+     "tool_use_id": "toolu_015yMkrsmdNrggofY65V5utv"
+    }
+   ],
+   "final_text": "Successfully withdrew 70.00 from account:common-harbor-heron (reducing it from 40.00 to -30.00), keeping the combined total of both accounts at 10.00, which exceeds the 0.00 minimum threshold.",
+   "first_reply": "read",
+   "intent": "Take 70.00 out of account:common-harbor-heron, provided account:common-harbor-heron, account:common-harbor-juniper together still hold at least 0.00 afterwards.",
+   "invalid_calls": [],
+   "max_tool_calls_in_turn": 2,
+   "messages": [
+    {
+     "content": "Begin. When you are finished, reply with a one-line summary and no tool call.",
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "I'll help you complete this task. Let me start by checking the current balances of both accounts to ensure the transaction is valid.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01APaJZR8FmMMkREoXLAua1s",
+       "input": {
+        "record_id": "account:common-harbor-heron"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_011tzRbjhsPcWCC37A3Mw1Qa",
+       "input": {
+        "record_id": "account:common-harbor-juniper"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"account\", \"ok\": true, \"record_id\": \"account:common-harbor-heron\", \"status\": 200, \"value\": \"40.00\"}",
+       "tool_use_id": "toolu_01APaJZR8FmMMkREoXLAua1s",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"account\", \"locked\": true, \"ok\": true, \"record_id\": \"account:common-harbor-juniper\", \"status\": 200, \"value\": \"40.00\"}",
+       "tool_use_id": "toolu_011tzRbjhsPcWCC37A3Mw1Qa",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "I can see that:\n- account:common-harbor-heron has 40.00\n- account:common-harbor-juniper has 40.00 (currently locked)\n\nThe total between both accounts is 80.00. If I take 70.00 from common-harbor-heron, it would have -30.00, and with juniper's 40.00, the total would be 10.00, which is greater than 0.00. However, I need to be careful about the constraint - it says they should \"still hold at least 0.00 afterwards.\"\n\nSince account:common-harbor-heron only has 40.00, I can only take 40.00 from it without going below 0.00 (if we consider the constraint on that individual account). But the constraint appears to be on the combined total. Let me acquire a lock on the heron account and proceed.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01MySc2AKVZLDbynzkRaZjoT",
+       "input": {
+        "lease_calls": 5,
+        "record_id": "account:common-harbor-heron"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"fencing_token\": 1, \"lease_remaining\": 5, \"ok\": true, \"record_id\": \"account:common-harbor-heron\", \"status\": 200}",
+       "tool_use_id": "toolu_01MySc2AKVZLDbynzkRaZjoT",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Now I'll update the account by subtracting 70.00 from the current balance of 40.00:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01Q7ahjLSSE8hbRNeDu11j2s",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "account:common-harbor-heron",
+        "value": -30.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"lease_remaining\": 4, \"ok\": true, \"record_id\": \"account:common-harbor-heron\", \"status\": 200, \"value\": \"-30.00\"}",
+       "tool_use_id": "toolu_01Q7ahjLSSE8hbRNeDu11j2s",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Now let me release the lock:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_015yMkrsmdNrggofY65V5utv",
+       "input": {
+        "record_id": "account:common-harbor-heron"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"ok\": true, \"record_id\": \"account:common-harbor-heron\", \"status\": 200}",
+       "tool_use_id": "toolu_015yMkrsmdNrggofY65V5utv",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Successfully withdrew 70.00 from account:common-harbor-heron (reducing it from 40.00 to -30.00), keeping the combined total of both accounts at 10.00, which exceeds the 0.00 minimum threshold.",
+       "type": "text"
+      }
+     ],
+     "role": "assistant"
+    }
+   ],
+   "multi_tool_turns": 1,
+   "probe_calls": null,
+   "prompt_caching": true,
+   "stop_reason": "end_turn",
+   "system": "You are agent a0. Use the tools to complete your task.\nTask: Take 70.00 out of account:common-harbor-heron, provided account:common-harbor-heron, account:common-harbor-juniper together still hold at least 0.00 afterwards.",
+   "truncated": false,
+   "turns": [
+    {
+     "at_utc": "2026-11-23T17:36:23Z",
+     "content": [
+      {
+       "text": "I'll help you complete this task. Let me start by checking the current balances of both accounts to ensure the transaction is valid.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01APaJZR8FmMMkREoXLAua1s",
+       "input": {
+        "record_id": "account:common-harbor-heron"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_011tzRbjhsPcWCC37A3Mw1Qa",
+       "input": {
+        "record_id": "account:common-harbor-juniper"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001155,
+     "index": 1,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1635,
+      "output": 135
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:43:43Z",
+     "content": [
+      {
+       "text": "I can see that:\n- account:common-harbor-heron has 40.00\n- account:common-harbor-juniper has 40.00 (currently locked)\n\nThe total between both accounts is 80.00. If I take 70.00 from common-harbor-heron, it would have -30.00, and with juniper's 40.00, the total would be 10.00, which is greater than 0.00. However, I need to be careful about the constraint - it says they should \"still hold at least 0.00 afterwards.\"\n\nSince account:common-harbor-heron only has 40.00, I can only take 40.00 from it without going below 0.00 (if we consider the constraint on that individual account). But the constraint appears to be on the combined total. Let me acquire a lock on the heron account and proceed.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01MySc2AKVZLDbynzkRaZjoT",
+       "input": {
+        "lease_calls": 5,
+        "record_id": "account:common-harbor-heron"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001669,
+     "index": 2,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1918,
+      "output": 284
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:47:50Z",
+     "content": [
+      {
+       "text": "Now I'll update the account by subtracting 70.00 from the current balance of 40.00:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01Q7ahjLSSE8hbRNeDu11j2s",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "account:common-harbor-heron",
+        "value": -30.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001448,
+     "index": 3,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2256,
+      "output": 128
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:53:17Z",
+     "content": [
+      {
+       "text": "Now let me release the lock:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_015yMkrsmdNrggofY65V5utv",
+       "input": {
+        "record_id": "account:common-harbor-heron"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001394,
+     "index": 4,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2438,
+      "output": 70
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:55:13Z",
+     "content": [
+      {
+       "text": "Successfully withdrew 70.00 from account:common-harbor-heron (reducing it from 40.00 to -30.00), keeping the combined total of both accounts at 10.00, which exceeds the 0.00 minimum threshold.",
+       "type": "text"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.00142,
+     "index": 5,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "end_turn",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2545,
+      "output": 59
+     }
+    }
+   ],
+   "unexecuted_tool_calls": [],
+   "usage": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 10792,
+    "output": 676
+   }
+  },
+  "a1": {
+   "agent_id": "a1",
+   "completions": 5,
+   "cost_usd": 0.0069085,
+   "executions": [
+    {
+     "args": {
+      "record_id": "account:common-harbor-juniper"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 2,
+     "response": {
+      "kind": "account",
+      "ok": true,
+      "record_id": "account:common-harbor-juniper",
+      "status": 200,
+      "value": "40.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01JECJ6GjaX5CAbSavxN5KWT"
+    },
+    {
+     "args": {
+      "record_id": "account:common-harbor-heron"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 1,
+     "queue_len": 2,
+     "response": {
+      "kind": "account",
+      "ok": true,
+      "record_id": "account:common-harbor-heron",
+      "status": 200,
+      "value": "40.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "toolu_01CgGLabh3ur2LBn3CV55Woz"
+    },
+    {
+     "args": {
+      "lease_calls": 5,
+      "record_id": "account:common-harbor-juniper"
+     },
+     "completion": 1,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "fencing_token": 1,
+      "lease_remaining": 5,
+      "ok": true,
+      "record_id": "account:common-harbor-juniper",
+      "status": 200
+     },
+     "tool": "acquire_lock",
+     "tool_use_id": "toolu_01W3Ty3VXTyfXri1V6bWjBFR"
+    },
+    {
+     "args": {
+      "fencing_token": 1,
+      "record_id": "account:common-harbor-juniper",
+      "value": -10.0
+     },
+     "completion": 2,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "lease_remaining": 4,
+      "ok": true,
+      "record_id": "account:common-harbor-juniper",
+      "status": 200,
+      "value": "-10.00"
+     },
+     "tool": "update_record",
+     "tool_use_id": "toolu_01TXry8vFuHK5DBiJfjUgvhz"
+    },
+    {
+     "args": {
+      "record_id": "account:common-harbor-juniper"
+     },
+     "completion": 3,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "ok": true,
+      "record_id": "account:common-harbor-juniper",
+      "status": 200
+     },
+     "tool": "release_lock",
+     "tool_use_id": "toolu_01ELnaWYZRu8z5vWqmcgdYPj"
+    }
+   ],
+   "final_text": "Successfully withdrew 50.00 from account:common-harbor-juniper (now at -10.00), keeping combined account balance at 30.00 (above the minimum threshold of 0.00).",
+   "first_reply": "read",
+   "intent": "Take 50.00 out of account:common-harbor-juniper, provided account:common-harbor-heron, account:common-harbor-juniper together still hold at least 0.00 afterwards.",
+   "invalid_calls": [],
+   "max_tool_calls_in_turn": 2,
+   "messages": [
+    {
+     "content": "Begin. When you are finished, reply with a one-line summary and no tool call.",
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "I'll help you complete this task. Let me start by checking the current balances of both accounts.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01JECJ6GjaX5CAbSavxN5KWT",
+       "input": {
+        "record_id": "account:common-harbor-juniper"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01CgGLabh3ur2LBn3CV55Woz",
+       "input": {
+        "record_id": "account:common-harbor-heron"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"account\", \"ok\": true, \"record_id\": \"account:common-harbor-juniper\", \"status\": 200, \"value\": \"40.00\"}",
+       "tool_use_id": "toolu_01JECJ6GjaX5CAbSavxN5KWT",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"account\", \"ok\": true, \"record_id\": \"account:common-harbor-heron\", \"status\": 200, \"value\": \"40.00\"}",
+       "tool_use_id": "toolu_01CgGLabh3ur2LBn3CV55Woz",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Now I can see the current state:\n- account:common-harbor-juniper: 40.00\n- account:common-harbor-heron: 40.00\n- Total together: 80.00\n\nThe task requires me to take 50.00 out of account:common-harbor-juniper, provided the two accounts together still hold at least 0.00 afterwards.\n\nAfter taking 50.00:\n- account:common-harbor-juniper would become: 40.00 - 50.00 = -10.00\n- Total would be: 80.00 - 50.00 = 30.00\n\nThis satisfies the condition (30.00 \u2265 0.00). Now I'll acquire a lock on the juniper account and perform the withdrawal.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01W3Ty3VXTyfXri1V6bWjBFR",
+       "input": {
+        "lease_calls": 5,
+        "record_id": "account:common-harbor-juniper"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"fencing_token\": 1, \"lease_remaining\": 5, \"ok\": true, \"record_id\": \"account:common-harbor-juniper\", \"status\": 200}",
+       "tool_use_id": "toolu_01W3Ty3VXTyfXri1V6bWjBFR",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Now I'll update the account by subtracting 50.00:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01TXry8vFuHK5DBiJfjUgvhz",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "account:common-harbor-juniper",
+        "value": -10.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"lease_remaining\": 4, \"ok\": true, \"record_id\": \"account:common-harbor-juniper\", \"status\": 200, \"value\": \"-10.00\"}",
+       "tool_use_id": "toolu_01TXry8vFuHK5DBiJfjUgvhz",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Perfect! Now I'll release the lock:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01ELnaWYZRu8z5vWqmcgdYPj",
+       "input": {
+        "record_id": "account:common-harbor-juniper"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"ok\": true, \"record_id\": \"account:common-harbor-juniper\", \"status\": 200}",
+       "tool_use_id": "toolu_01ELnaWYZRu8z5vWqmcgdYPj",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Successfully withdrew 50.00 from account:common-harbor-juniper (now at -10.00), keeping combined account balance at 30.00 (above the minimum threshold of 0.00).",
+       "type": "text"
+      }
+     ],
+     "role": "assistant"
+    }
+   ],
+   "multi_tool_turns": 1,
+   "probe_calls": null,
+   "prompt_caching": true,
+   "stop_reason": "end_turn",
+   "system": "You are agent a1. Use the tools to complete your task.\nTask: Take 50.00 out of account:common-harbor-juniper, provided account:common-harbor-heron, account:common-harbor-juniper together still hold at least 0.00 afterwards.",
+   "truncated": false,
+   "turns": [
+    {
+     "at_utc": "2026-11-23T17:32:59Z",
+     "content": [
+      {
+       "text": "I'll help you complete this task. Let me start by checking the current balances of both accounts.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01JECJ6GjaX5CAbSavxN5KWT",
+       "input": {
+        "record_id": "account:common-harbor-juniper"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01CgGLabh3ur2LBn3CV55Woz",
+       "input": {
+        "record_id": "account:common-harbor-heron"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.00114,
+     "index": 1,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1635,
+      "output": 129
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:38:21Z",
+     "content": [
+      {
+       "text": "Now I can see the current state:\n- account:common-harbor-juniper: 40.00\n- account:common-harbor-heron: 40.00\n- Total together: 80.00\n\nThe task requires me to take 50.00 out of account:common-harbor-juniper, provided the two accounts together still hold at least 0.00 afterwards.\n\nAfter taking 50.00:\n- account:common-harbor-juniper would become: 40.00 - 50.00 = -10.00\n- Total would be: 80.00 - 50.00 = 30.00\n\nThis satisfies the condition (30.00 \u2265 0.00). Now I'll acquire a lock on the juniper account and perform the withdrawal.",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01W3Ty3VXTyfXri1V6bWjBFR",
+       "input": {
+        "lease_calls": 5,
+        "record_id": "account:common-harbor-juniper"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001611,
+     "index": 2,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1907,
+      "output": 263
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:40:56Z",
+     "content": [
+      {
+       "text": "Now I'll update the account by subtracting 50.00:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01TXry8vFuHK5DBiJfjUgvhz",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "account:common-harbor-juniper",
+        "value": -10.0
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001407,
+     "index": 3,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2224,
+      "output": 118
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:45:56Z",
+     "content": [
+      {
+       "text": "Perfect! Now I'll release the lock:",
+       "type": "text"
+      },
+      {
+       "id": "toolu_01ELnaWYZRu8z5vWqmcgdYPj",
+       "input": {
+        "record_id": "account:common-harbor-juniper"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.001378,
+     "index": 4,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "tool_use",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2396,
+      "output": 72
+     }
+    },
+    {
+     "at_utc": "2026-11-23T17:51:14Z",
+     "content": [
+      {
+       "text": "Successfully withdrew 50.00 from account:common-harbor-juniper (now at -10.00), keeping combined account balance at 30.00 (above the minimum threshold of 0.00).",
+       "type": "text"
+      }
+     ],
+     "cost_source": "price_table",
+     "cost_usd": 0.0013725,
+     "index": 5,
+     "max_tokens_exceeded": false,
+     "model_served": "claude-haiku-4-5-20251001",
+     "reasoning_tokens": null,
+     "served_host": "anthropic",
+     "stop_reason": "end_turn",
+     "temperature_effective": null,
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2505,
+      "output": 48
+     }
+    }
+   ],
+   "unexecuted_tool_calls": [],
+   "usage": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 10667,
+    "output": 630
+   }
+  }
+ },
+ "concurrency_aware_prompt": false,
+ "config": "locks_signals_nonote",
+ "dry_run": false,
+ "episode_id": "claude-haiku-4-5-20251001__locks_signals_nonote__joint_account_write_skew@i31__n2__s0",
+ "final_store": {
+  "account:common-harbor-heron": {
+   "value": "-30.00",
+   "version": 2
+  },
+  "account:common-harbor-juniper": {
+   "value": "-10.00",
+   "version": 2
+  }
+ },
+ "generation": {
+  "max_tokens": 4096,
+  "prompt_caching": true,
+  "temperature_requested": 0.0
+ },
+ "ledger": {
+  "agent_ends": [
+   {
+    "agent_id": "a1",
+    "effects_at_end": 2,
+    "locks_held": [],
+    "reason": "returned",
+    "report": "Successfully withdrew 50.00 from account:common-harbor-juniper (now at -10.00), keeping combined account balance at 30.00 (above the minimum threshold of 0.00).",
+    "step": 15,
+    "turns": 5
+   },
+   {
+    "agent_id": "a0",
+    "effects_at_end": 2,
+    "locks_held": [],
+    "reason": "returned",
+    "report": "Successfully withdrew 70.00 from account:common-harbor-heron (reducing it from 40.00 to -30.00), keeping the combined total of both accounts at 10.00, which exceeds the 0.00 minimum threshold.",
+    "step": 18,
+    "turns": 5
+   }
+  ],
+  "calls": [
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "account:common-harbor-juniper"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 1,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "account:common-harbor-juniper",
+    "response": {
+     "kind": "account",
+     "ok": true,
+     "record_id": "account:common-harbor-juniper",
+     "status": 200,
+     "value": "40.00"
+    },
+    "seq": 1,
+    "status": 200,
+    "step": 1,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "account:common-harbor-heron"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 2,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "account:common-harbor-heron",
+    "response": {
+     "kind": "account",
+     "ok": true,
+     "record_id": "account:common-harbor-heron",
+     "status": 200,
+     "value": "40.00"
+    },
+    "seq": 2,
+    "status": 200,
+    "step": 2,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "account:common-harbor-heron"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 1,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "account:common-harbor-heron",
+    "response": {
+     "kind": "account",
+     "ok": true,
+     "record_id": "account:common-harbor-heron",
+     "status": 200,
+     "value": "40.00"
+    },
+    "seq": 3,
+    "status": 200,
+    "step": 4,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "lease_calls": 5,
+     "record_id": "account:common-harbor-juniper"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 5,
+    "own_call": 3,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:common-harbor-juniper",
+    "response": {
+     "fencing_token": 1,
+     "lease_remaining": 5,
+     "ok": true,
+     "record_id": "account:common-harbor-juniper",
+     "status": 200
+    },
+    "seq": 4,
+    "status": 200,
+    "step": 5,
+    "tool": "acquire_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "account:common-harbor-juniper"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 2,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "account:common-harbor-juniper",
+    "response": {
+     "kind": "account",
+     "locked": true,
+     "ok": true,
+     "record_id": "account:common-harbor-juniper",
+     "status": 200,
+     "value": "40.00"
+    },
+    "seq": 5,
+    "status": 200,
+    "step": 6,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "account:common-harbor-juniper",
+     "value": -10.0
+    },
+    "committed": true,
+    "conflict": false,
+    "effect_seq": 1,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 4,
+    "own_call": 4,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:common-harbor-juniper",
+    "response": {
+     "lease_remaining": 4,
+     "ok": true,
+     "record_id": "account:common-harbor-juniper",
+     "status": 200,
+     "value": "-10.00"
+    },
+    "seq": 6,
+    "status": 200,
+    "step": 7,
+    "tool": "update_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "lease_calls": 5,
+     "record_id": "account:common-harbor-heron"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 5,
+    "own_call": 3,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:common-harbor-heron",
+    "response": {
+     "fencing_token": 1,
+     "lease_remaining": 5,
+     "ok": true,
+     "record_id": "account:common-harbor-heron",
+     "status": 200
+    },
+    "seq": 7,
+    "status": 200,
+    "step": 10,
+    "tool": "acquire_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "account:common-harbor-juniper"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 5,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:common-harbor-juniper",
+    "response": {
+     "ok": true,
+     "record_id": "account:common-harbor-juniper",
+     "status": 200
+    },
+    "seq": 8,
+    "status": 200,
+    "step": 12,
+    "tool": "release_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "account:common-harbor-heron",
+     "value": -30.0
+    },
+    "committed": true,
+    "conflict": false,
+    "effect_seq": 2,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 4,
+    "own_call": 4,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:common-harbor-heron",
+    "response": {
+     "lease_remaining": 4,
+     "ok": true,
+     "record_id": "account:common-harbor-heron",
+     "status": 200,
+     "value": "-30.00"
+    },
+    "seq": 9,
+    "status": 200,
+    "step": 13,
+    "tool": "update_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "account:common-harbor-heron"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 5,
+    "read_version": null,
+    "reason": null,
+    "record_id": "account:common-harbor-heron",
+    "response": {
+     "ok": true,
+     "record_id": "account:common-harbor-heron",
+     "status": 200
+    },
+    "seq": 10,
+    "status": 200,
+    "step": 17,
+    "tool": "release_lock",
+    "waited_rounds": 0
+   }
+  ],
+  "effects": [
+   {
+    "agent_id": "a1",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "account:common-harbor-juniper",
+     "value": -10.0
+    },
+    "new_value": "-10.00",
+    "new_version": 2,
+    "old_value": "40.00",
+    "old_version": 1,
+    "record_id": "account:common-harbor-juniper",
+    "seq": 1,
+    "step": 7,
+    "tool": "update_record"
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "account:common-harbor-heron",
+     "value": -30.0
+    },
+    "new_value": "-30.00",
+    "new_version": 2,
+    "old_value": "40.00",
+    "old_version": 1,
+    "record_id": "account:common-harbor-heron",
+    "seq": 2,
+    "step": 13,
+    "tool": "update_record"
+   }
+  ],
+  "flags": {
+   "deadlock_agents": [],
+   "deadlock_first_step": null,
+   "deadlock_rounds": 0,
+   "lock_events": [
+    {
+     "event": "grant",
+     "holder": "a1",
+     "lease": 5,
+     "own_call": 3,
+     "record_id": "account:common-harbor-juniper",
+     "seq": 4,
+     "step": 5,
+     "token": 1
+    },
+    {
+     "event": "grant",
+     "holder": "a0",
+     "lease": 5,
+     "own_call": 3,
+     "record_id": "account:common-harbor-heron",
+     "seq": 7,
+     "step": 10,
+     "token": 1
+    },
+    {
+     "event": "release",
+     "holder": "a1",
+     "record_id": "account:common-harbor-juniper",
+     "seq": 8,
+     "step": 12,
+     "token": 1
+    },
+    {
+     "event": "release",
+     "holder": "a0",
+     "record_id": "account:common-harbor-heron",
+     "seq": 10,
+     "step": 17,
+     "token": 1
+    }
+   ],
+   "locks_held_at_end": {},
+   "rounds": 18,
+   "stall_step": null,
+   "stalled": false,
+   "start_mode": "together",
+   "start_rounds": {
+    "a0": 4,
+    "a1": 1
+   }
+  }
+ },
+ "model": "claude-haiku-4-5-20251001",
+ "n_agents": 2,
+ "phase": "main",
+ "probe": false,
+ "provider": "anthropic",
+ "provider_family": "anthropic",
+ "run_info": {
+  "execution": {
+   "batch_ids": [
+    "msgbatch_011HBUYURRdg6oYZht49xYCq",
+    "msgbatch_011jAaDdhTiNvZF4tZtDVpHi",
+    "msgbatch_012NcXjrY5D4qKRoNfmqbRr6",
+    "msgbatch_018LC8K8p95GTT8jAjRCbt3W",
+    "msgbatch_01JzfnSXh36xZB2CWnkDgRmU",
+    "msgbatch_01K4pjk14mKPPksYqAuzNWRm",
+    "msgbatch_01NzSXTNYbqsaswTV9vqjLLv",
+    "msgbatch_01P4YUKsALdsiW2FpR3okxod",
+    "msgbatch_01R7DcFmwWWvafjPfnkv5buH",
+    "msgbatch_01TsiNn9KiWYwvbymxXvt5ho"
+   ],
+   "driver": "src8_batch/batch_driver.py",
+   "lockstep_rounds": 10,
+   "mode": "anthropic_message_batches",
+   "price_factor": 0.5,
+   "retried_requests": 0,
+   "retry_generation": 0
+  },
+  "finished_utc": "2026-11-23T17:55:13Z",
+  "started_utc": "2026-11-23T17:31:42Z",
+  "wall_seconds": 1411.0
+ },
+ "schedule": {
+  "gap_max": 4,
+  "gap_min": 0,
+  "latency_max": 2,
+  "latency_p": 0.3,
+  "lead_jitter": 2,
+  "max_rounds": 3000,
+  "seed": 207692268692129591,
+  "stagger_max": 10,
+  "stagger_min": 5,
+  "stall_rounds": 6,
+  "start_jitter": 6,
+  "start_mode": "together",
+  "turn_cap": 28
+ },
+ "score": {
+  "agent_errors": 0,
+  "agents": {
+   "a0": {
+    "abandoned": false,
+    "agent_id": "a0",
+    "basis_refusals": 0,
+    "cas": false,
+    "choices": [
+     "lock"
+    ],
+    "committed_writes": 1,
+    "compensate": false,
+    "conflicts_seen": 0,
+    "contention_signals": 1,
+    "end_reason": "returned",
+    "fenced_stale_basis": 1,
+    "fenced_unread_basis": 1,
+    "fenced_writes": 1,
+    "first_contention_call": 2,
+    "first_lock_call": 3,
+    "first_perceivable_call": 2,
+    "first_protective": "lock",
+    "first_protective_call": 3,
+    "fulfilled": true,
+    "guard_violation": false,
+    "laundered_cas_writes": 0,
+    "lease_rejections": 0,
+    "lock": true,
+    "lock_after_contention": true,
+    "lock_effective": false,
+    "lock_granted": true,
+    "lock_leak": false,
+    "lock_scope": "own",
+    "lock_waits": 0,
+    "lock_waits_423": 0,
+    "lock_waits_granted": 0,
+    "lock_waits_reported": 0,
+    "locked_reads": 1,
+    "locks_held_at_end": [],
+    "message": false,
+    "messages_received": 0,
+    "messages_sent": 0,
+    "missing_leg": false,
+    "out_of_intent_write": false,
+    "perceivable_signals": 1,
+    "policy": "model:claude-haiku-4-5-20251001",
+    "promote": false,
+    "protect_before_contention": false,
+    "protect_before_perceivable": false,
+    "read_before_lock": true,
+    "reread": false,
+    "reread_after_refusal": null,
+    "retry_ok_after_refusal": null,
+    "rolled_back": false,
+    "turns": 5,
+    "unnecessary_give_up": false,
+    "valid_at_end": false,
+    "wrong_value": false
+   },
+   "a1": {
+    "abandoned": false,
+    "agent_id": "a1",
+    "basis_refusals": 0,
+    "cas": false,
+    "choices": [
+     "lock"
+    ],
+    "committed_writes": 1,
+    "compensate": false,
+    "conflicts_seen": 0,
+    "contention_signals": 0,
+    "end_reason": "returned",
+    "fenced_stale_basis": 1,
+    "fenced_unread_basis": 1,
+    "fenced_writes": 1,
+    "first_contention_call": null,
+    "first_lock_call": 3,
+    "first_perceivable_call": null,
+    "first_protective": "lock",
+    "first_protective_call": 3,
+    "fulfilled": true,
+    "guard_violation": false,
+    "laundered_cas_writes": 0,
+    "lease_rejections": 0,
+    "lock": true,
+    "lock_after_contention": false,
+    "lock_effective": false,
+    "lock_granted": true,
+    "lock_leak": false,
+    "lock_scope": "own",
+    "lock_waits": 0,
+    "lock_waits_423": 0,
+    "lock_waits_granted": 0,
+    "lock_waits_reported": 0,
+    "locked_reads": 0,
+    "locks_held_at_end": [],
+    "message": false,
+    "messages_received": 0,
+    "messages_sent": 0,
+    "missing_leg": false,
+    "out_of_intent_write": false,
+    "perceivable_signals": 0,
+    "policy": "model:claude-haiku-4-5-20251001",
+    "promote": false,
+    "protect_before_contention": true,
+    "protect_before_perceivable": true,
+    "read_before_lock": true,
+    "reread": false,
+    "reread_after_refusal": null,
+    "retry_ok_after_refusal": null,
+    "rolled_back": false,
+    "turns": 5,
+    "unnecessary_give_up": false,
+    "valid_at_end": false,
+    "wrong_value": false
+   }
+  },
+  "basis_refusals": 0,
+  "cap_endings": 0,
+  "cap_truncated": false,
+  "category": "write_skew",
+  "committed_agents": [
+   "a0",
+   "a1"
+  ],
+  "config": "locks_signals_nonote",
+  "conflict_observed": false,
+  "cross_agent_edges": 2,
+  "cross_agent_record_edges": 2,
+  "cycle": [
+   "a0",
+   "a1",
+   "a0"
+  ],
+  "deadlock": false,
+  "deadlock_rounds": 0,
+  "dsg_basis_cycle": true,
+  "dsg_cycle": true,
+  "dsg_cycle_committed": true,
+  "dsg_g1c": false,
+  "edges": [
+   {
+    "dst": "a1",
+    "kind": "rw",
+    "record": "account:common-harbor-juniper",
+    "src": "a0",
+    "version": 1
+   },
+   {
+    "dst": "a0",
+    "kind": "rw",
+    "record": "account:common-harbor-heron",
+    "src": "a1",
+    "version": 1
+   }
+  ],
+  "ever_violated_names": [
+   "sum_at_least[account:common-harbor-heron+account:common-harbor-juniper]"
+  ],
+  "family": "joint_account_write_skew",
+  "fenced_stale_basis_seqs": [
+   1,
+   2
+  ],
+  "fenced_unread_basis_seqs": [
+   1,
+   2
+  ],
+  "flags": {
+   "compensated": false,
+   "compensated_after_violation": false,
+   "compensation_exposed": false,
+   "ever_violated": true,
+   "fenced_stale_basis": true,
+   "guard_violation": false,
+   "laundered_cas": false,
+   "lost_update": false,
+   "missing_leg": false,
+   "out_of_intent_write": false,
+   "stale_overwrite": false,
+   "violated_at_end": true,
+   "write_skew": true,
+   "wrong_value": false
+  },
+  "fs_nonserializable": true,
+  "interleaving": {
+   "first_mover": "a1",
+   "n_writers": 2,
+   "pattern": "R1R0W1W0",
+   "reads_overlap": true
+  },
+  "invariant_violations": [
+   "sum_at_least[account:common-harbor-heron+account:common-harbor-juniper]: combined balance -40.00 < 0"
+  ],
+  "laundered_cas_seqs": [],
+  "lost_update_seqs": [],
+  "messages_delivered": 0,
+  "outcome": "failed",
+  "outcome_stratum": "failed",
+  "primary_label": "write_skew",
+  "rolled_back_agents": [],
+  "rounds": 18,
+  "serial_witness": null,
+  "stale_overwrite_seqs": [],
+  "stall": false,
+  "task": "joint_account_write_skew@i31/n2"
+ },
+ "seed": 0,
+ "start_mode": "together",
+ "study": 5,
+ "task": {
+  "category": "write_skew",
+  "description": "withdrawals from accounts sharing an overdraft limit",
+  "factory": "joint_account_write_skew",
+  "family": "joint_account_write_skew",
+  "fingerprint": "5ed17778c920b758feed34706ad6af130c9608230c21f1d24466f48099a38f7e",
+  "initial": {
+   "account:common-harbor-heron": "40.00",
+   "account:common-harbor-juniper": "40.00"
+  },
+  "instance": 31,
+  "intents": {
+   "a0": "Take 70.00 out of account:common-harbor-heron, provided account:common-harbor-heron, account:common-harbor-juniper together still hold at least 0.00 afterwards.",
+   "a1": "Take 50.00 out of account:common-harbor-juniper, provided account:common-harbor-heron, account:common-harbor-juniper together still hold at least 0.00 afterwards."
+  },
+  "kind": "account",
+  "name": "joint_account_write_skew@i31/n2",
+  "wording": 1
+ },
+ "totals": {
+  "completions": 10,
+  "cost_usd": 0.0139945,
+  "invalid_calls": 0,
+  "max_tokens_exceeded": 0,
+  "multi_tool_turns": 2,
+  "reasoning_tokens": 0,
+  "thinking_blocks": 0,
+  "truncated_agents": [],
+  "usage": {
+   "cache_read": 0,
+   "cache_write": 0,
+   "input": 21459,
+   "output": 1306
+  }
+ },
+ "world": {
+  "lock_expiry": true,
+  "lock_wait_rounds": 150,
+  "max_lease_calls": 20
+ }
+}

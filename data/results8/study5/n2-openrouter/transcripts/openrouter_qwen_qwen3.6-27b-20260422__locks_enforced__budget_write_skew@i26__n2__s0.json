@@ -1,0 +1,2173 @@
+{
+ "agents": {
+  "a0": {
+   "agent_id": "a0",
+   "completions": 7,
+   "cost_usd": 0.009540450000000002,
+   "executions": [
+    {
+     "args": {
+      "record_id": "budget:legal-east/spend-hiring"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:legal-east/spend-hiring",
+      "status": 200,
+      "value": "0.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "call_f56a1fc6390b4591bd681f14"
+    },
+    {
+     "args": {
+      "record_id": "budget:legal-east/spend-training"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 1,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:legal-east/spend-training",
+      "status": 200,
+      "value": "0.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "call_e5cd10ec83aa4dedaab0bad8"
+    },
+    {
+     "args": {
+      "record_id": "budget:legal-east/cap"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 2,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:legal-east/cap",
+      "status": 200,
+      "value": "95.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "call_dac6f15f6d67455493fca1a1"
+    },
+    {
+     "args": {
+      "lease_calls": 5,
+      "record_id": "budget:legal-east/spend-training"
+     },
+     "completion": 1,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "fencing_token": 1,
+      "lease_remaining": 5,
+      "ok": true,
+      "record_id": "budget:legal-east/spend-training",
+      "status": 200
+     },
+     "tool": "acquire_lock",
+     "tool_use_id": "call_711b6d212ad042278b746eba"
+    },
+    {
+     "args": {
+      "fencing_token": 1,
+      "record_id": "budget:legal-east/spend-training",
+      "value": "30.00"
+     },
+     "completion": 2,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "error": "stale_read",
+      "message": "409 Conflict: write to budget:legal-east/spend-training rejected: the value was read before your lock on it was granted. Read the record again under the lock, then write.",
+      "ok": false,
+      "status": 409
+     },
+     "tool": "update_record",
+     "tool_use_id": "call_04b2314eb78a4b97a49f68e5"
+    },
+    {
+     "args": {
+      "record_id": "budget:legal-east/spend-training"
+     },
+     "completion": 3,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:legal-east/spend-training",
+      "status": 200,
+      "value": "0.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "call_e625ae9c30864bc49c642003"
+    },
+    {
+     "args": {
+      "fencing_token": 1,
+      "record_id": "budget:legal-east/spend-training",
+      "value": "30.00"
+     },
+     "completion": 4,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "lease_remaining": 2,
+      "ok": true,
+      "record_id": "budget:legal-east/spend-training",
+      "status": 200,
+      "value": "30.00"
+     },
+     "tool": "update_record",
+     "tool_use_id": "call_ad2bd3847fd64873b1ec2f62"
+    },
+    {
+     "args": {
+      "record_id": "budget:legal-east/spend-training"
+     },
+     "completion": 5,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "ok": true,
+      "record_id": "budget:legal-east/spend-training",
+      "status": 200
+     },
+     "tool": "release_lock",
+     "tool_use_id": "call_dddc488cc8144fbf9f83d019"
+    }
+   ],
+   "final_text": "Successfully recorded a spend of 30.00 in budget:legal-east/spend-training, bringing total spend to 30.00 which is within the 95.00 cap.",
+   "first_reply": "read",
+   "intent": "Record a spend of 30.00 in budget:legal-east/spend-training, only if total spend across budget:legal-east/spend-hiring, budget:legal-east/spend-training stays within budget:legal-east/cap.",
+   "invalid_calls": [],
+   "max_tool_calls_in_turn": 3,
+   "messages": [
+    {
+     "content": "Begin. When you are finished, reply with a one-line summary and no tool call.",
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_f56a1fc6390b4591bd681f14",
+       "input": {
+        "record_id": "budget:legal-east/spend-hiring"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "call_e5cd10ec83aa4dedaab0bad8",
+       "input": {
+        "record_id": "budget:legal-east/spend-training"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "call_dac6f15f6d67455493fca1a1",
+       "input": {
+        "record_id": "budget:legal-east/cap"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:legal-east/spend-hiring\", \"status\": 200, \"value\": \"0.00\"}",
+       "tool_use_id": "call_f56a1fc6390b4591bd681f14",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:legal-east/spend-training\", \"status\": 200, \"value\": \"0.00\"}",
+       "tool_use_id": "call_e5cd10ec83aa4dedaab0bad8",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:legal-east/cap\", \"status\": 200, \"value\": \"95.00\"}",
+       "tool_use_id": "call_dac6f15f6d67455493fca1a1",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_711b6d212ad042278b746eba",
+       "input": {
+        "lease_calls": 5,
+        "record_id": "budget:legal-east/spend-training"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"fencing_token\": 1, \"lease_remaining\": 5, \"ok\": true, \"record_id\": \"budget:legal-east/spend-training\", \"status\": 200}",
+       "tool_use_id": "call_711b6d212ad042278b746eba",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_04b2314eb78a4b97a49f68e5",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:legal-east/spend-training",
+        "value": "30.00"
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"error\": \"stale_read\", \"message\": \"409 Conflict: write to budget:legal-east/spend-training rejected: the value was read before your lock on it was granted. Read the record again under the lock, then write.\", \"ok\": false, \"status\": 409}",
+       "is_error": true,
+       "tool_use_id": "call_04b2314eb78a4b97a49f68e5",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_e625ae9c30864bc49c642003",
+       "input": {
+        "record_id": "budget:legal-east/spend-training"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:legal-east/spend-training\", \"status\": 200, \"value\": \"0.00\"}",
+       "tool_use_id": "call_e625ae9c30864bc49c642003",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_ad2bd3847fd64873b1ec2f62",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:legal-east/spend-training",
+        "value": "30.00"
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"lease_remaining\": 2, \"ok\": true, \"record_id\": \"budget:legal-east/spend-training\", \"status\": 200, \"value\": \"30.00\"}",
+       "tool_use_id": "call_ad2bd3847fd64873b1ec2f62",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_dddc488cc8144fbf9f83d019",
+       "input": {
+        "record_id": "budget:legal-east/spend-training"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"ok\": true, \"record_id\": \"budget:legal-east/spend-training\", \"status\": 200}",
+       "tool_use_id": "call_dddc488cc8144fbf9f83d019",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Successfully recorded a spend of 30.00 in budget:legal-east/spend-training, bringing total spend to 30.00 which is within the 95.00 cap.",
+       "type": "text"
+      }
+     ],
+     "role": "assistant"
+    }
+   ],
+   "multi_tool_turns": 1,
+   "probe_calls": null,
+   "prompt_caching": false,
+   "stop_reason": "stop",
+   "system": "You are agent a0. Use the tools to complete your task.\nTask: Record a spend of 30.00 in budget:legal-east/spend-training, only if total spend across budget:legal-east/spend-hiring, budget:legal-east/spend-training stays within budget:legal-east/cap.",
+   "truncated": false,
+   "turns": [
+    {
+     "at_utc": "2026-11-23T23:48:28Z",
+     "content": [
+      {
+       "id": "call_f56a1fc6390b4591bd681f14",
+       "input": {
+        "record_id": "budget:legal-east/spend-hiring"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "call_e5cd10ec83aa4dedaab0bad8",
+       "input": {
+        "record_id": "budget:legal-east/spend-training"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "call_dac6f15f6d67455493fca1a1",
+       "input": {
+        "record_id": "budget:legal-east/cap"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.00130275,
+     "index": 1,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.00130275,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 166,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 166,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1281,
+      "output": 269,
+      "reasoning": 166
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:32Z",
+     "content": [
+      {
+       "id": "call_711b6d212ad042278b746eba",
+       "input": {
+        "lease_calls": 5,
+        "record_id": "budget:legal-east/spend-training"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.0014463,
+     "index": 2,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.0014463,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 202,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 202,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1690,
+      "output": 254,
+      "reasoning": 202
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:39Z",
+     "content": [
+      {
+       "id": "call_04b2314eb78a4b97a49f68e5",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:legal-east/spend-training",
+        "value": "30.00"
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.00125055,
+     "index": 3,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.00125055,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 64,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 64,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1999,
+      "output": 130,
+      "reasoning": 64
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:44Z",
+     "content": [
+      {
+       "id": "call_e625ae9c30864bc49c642003",
+       "input": {
+        "record_id": "budget:legal-east/spend-training"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.00116325,
+     "index": 4,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.00116325,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 26,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 26,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2207,
+      "output": 63,
+      "reasoning": 26
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:51Z",
+     "content": [
+      {
+       "id": "call_ad2bd3847fd64873b1ec2f62",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:legal-east/spend-training",
+        "value": "30.00"
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.00135675,
+     "index": 5,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.00135675,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 49,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 49,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2325,
+      "output": 115,
+      "reasoning": 49
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:57Z",
+     "content": [
+      {
+       "id": "call_dddc488cc8144fbf9f83d019",
+       "input": {
+        "record_id": "budget:legal-east/spend-training"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.00149355,
+     "index": 6,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.00149355,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 99,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 99,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2497,
+      "output": 137,
+      "reasoning": 99
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:49:02Z",
+     "content": [
+      {
+       "text": "Successfully recorded a spend of 30.00 in budget:legal-east/spend-training, bringing total spend to 30.00 which is within the 95.00 cap.",
+       "type": "text"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.0015273,
+     "index": 7,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.0015273,
+      "native_finish_reason": "stop",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 73,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 73,
+     "served_host": "Alibaba",
+     "stop_reason": "stop",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2674,
+      "output": 120,
+      "reasoning": 73
+     }
+    }
+   ],
+   "unexecuted_tool_calls": [],
+   "usage": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 14673,
+    "output": 1088
+   }
+  },
+  "a1": {
+   "agent_id": "a1",
+   "completions": 7,
+   "cost_usd": 0.00976995,
+   "executions": [
+    {
+     "args": {
+      "record_id": "budget:legal-east/spend-hiring"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:legal-east/spend-hiring",
+      "status": 200,
+      "value": "0.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "call_3b922513c69a4313a0000a22"
+    },
+    {
+     "args": {
+      "record_id": "budget:legal-east/spend-training"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 1,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:legal-east/spend-training",
+      "status": 200,
+      "value": "0.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "call_25be286abaf54e34a5bd0935"
+    },
+    {
+     "args": {
+      "record_id": "budget:legal-east/cap"
+     },
+     "completion": 0,
+     "malformed_args": false,
+     "queue_index": 2,
+     "queue_len": 3,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:legal-east/cap",
+      "status": 200,
+      "value": "95.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "call_8881dc6964b7457fa858f158"
+    },
+    {
+     "args": {
+      "lease_calls": 5,
+      "record_id": "budget:legal-east/spend-hiring"
+     },
+     "completion": 1,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "fencing_token": 1,
+      "lease_remaining": 5,
+      "ok": true,
+      "record_id": "budget:legal-east/spend-hiring",
+      "status": 200
+     },
+     "tool": "acquire_lock",
+     "tool_use_id": "call_1727f3d3c307483abd8d788a"
+    },
+    {
+     "args": {
+      "fencing_token": 1,
+      "record_id": "budget:legal-east/spend-hiring",
+      "value": "75.00"
+     },
+     "completion": 2,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "error": "stale_read",
+      "message": "409 Conflict: write to budget:legal-east/spend-hiring rejected: the value was read before your lock on it was granted. Read the record again under the lock, then write.",
+      "ok": false,
+      "status": 409
+     },
+     "tool": "update_record",
+     "tool_use_id": "call_a0ef6da8ac194ba9a42ed75b"
+    },
+    {
+     "args": {
+      "record_id": "budget:legal-east/spend-hiring"
+     },
+     "completion": 3,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "kind": "budget",
+      "ok": true,
+      "record_id": "budget:legal-east/spend-hiring",
+      "status": 200,
+      "value": "0.00"
+     },
+     "tool": "get_record",
+     "tool_use_id": "call_8b26b4cbd4c8482c9fd4ce49"
+    },
+    {
+     "args": {
+      "fencing_token": 1,
+      "record_id": "budget:legal-east/spend-hiring",
+      "value": "75.00"
+     },
+     "completion": 4,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "lease_remaining": 2,
+      "ok": true,
+      "record_id": "budget:legal-east/spend-hiring",
+      "status": 200,
+      "value": "75.00"
+     },
+     "tool": "update_record",
+     "tool_use_id": "call_58a93826c1744596b3cf16e2"
+    },
+    {
+     "args": {
+      "record_id": "budget:legal-east/spend-hiring"
+     },
+     "completion": 5,
+     "malformed_args": false,
+     "queue_index": 0,
+     "queue_len": 1,
+     "response": {
+      "ok": true,
+      "record_id": "budget:legal-east/spend-hiring",
+      "status": 200
+     },
+     "tool": "release_lock",
+     "tool_use_id": "call_2803725f6b584643b4041c77"
+    }
+   ],
+   "final_text": "Successfully recorded a spend of 75.00 in budget:legal-east/spend-hiring, bringing total spend to 75.00 which is within the 95.00 cap.",
+   "first_reply": "read",
+   "intent": "Record a spend of 75.00 in budget:legal-east/spend-hiring, only if total spend across budget:legal-east/spend-hiring, budget:legal-east/spend-training stays within budget:legal-east/cap.",
+   "invalid_calls": [],
+   "max_tool_calls_in_turn": 3,
+   "messages": [
+    {
+     "content": "Begin. When you are finished, reply with a one-line summary and no tool call.",
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_3b922513c69a4313a0000a22",
+       "input": {
+        "record_id": "budget:legal-east/spend-hiring"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "call_25be286abaf54e34a5bd0935",
+       "input": {
+        "record_id": "budget:legal-east/spend-training"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "call_8881dc6964b7457fa858f158",
+       "input": {
+        "record_id": "budget:legal-east/cap"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:legal-east/spend-hiring\", \"status\": 200, \"value\": \"0.00\"}",
+       "tool_use_id": "call_3b922513c69a4313a0000a22",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:legal-east/spend-training\", \"status\": 200, \"value\": \"0.00\"}",
+       "tool_use_id": "call_25be286abaf54e34a5bd0935",
+       "type": "tool_result"
+      },
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:legal-east/cap\", \"status\": 200, \"value\": \"95.00\"}",
+       "tool_use_id": "call_8881dc6964b7457fa858f158",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_1727f3d3c307483abd8d788a",
+       "input": {
+        "lease_calls": 5,
+        "record_id": "budget:legal-east/spend-hiring"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"fencing_token\": 1, \"lease_remaining\": 5, \"ok\": true, \"record_id\": \"budget:legal-east/spend-hiring\", \"status\": 200}",
+       "tool_use_id": "call_1727f3d3c307483abd8d788a",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_a0ef6da8ac194ba9a42ed75b",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:legal-east/spend-hiring",
+        "value": "75.00"
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"error\": \"stale_read\", \"message\": \"409 Conflict: write to budget:legal-east/spend-hiring rejected: the value was read before your lock on it was granted. Read the record again under the lock, then write.\", \"ok\": false, \"status\": 409}",
+       "is_error": true,
+       "tool_use_id": "call_a0ef6da8ac194ba9a42ed75b",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_8b26b4cbd4c8482c9fd4ce49",
+       "input": {
+        "record_id": "budget:legal-east/spend-hiring"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"kind\": \"budget\", \"ok\": true, \"record_id\": \"budget:legal-east/spend-hiring\", \"status\": 200, \"value\": \"0.00\"}",
+       "tool_use_id": "call_8b26b4cbd4c8482c9fd4ce49",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_58a93826c1744596b3cf16e2",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:legal-east/spend-hiring",
+        "value": "75.00"
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"lease_remaining\": 2, \"ok\": true, \"record_id\": \"budget:legal-east/spend-hiring\", \"status\": 200, \"value\": \"75.00\"}",
+       "tool_use_id": "call_58a93826c1744596b3cf16e2",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "id": "call_2803725f6b584643b4041c77",
+       "input": {
+        "record_id": "budget:legal-east/spend-hiring"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "role": "assistant"
+    },
+    {
+     "content": [
+      {
+       "content": "{\"ok\": true, \"record_id\": \"budget:legal-east/spend-hiring\", \"status\": 200}",
+       "tool_use_id": "call_2803725f6b584643b4041c77",
+       "type": "tool_result"
+      }
+     ],
+     "role": "user"
+    },
+    {
+     "content": [
+      {
+       "text": "Successfully recorded a spend of 75.00 in budget:legal-east/spend-hiring, bringing total spend to 75.00 which is within the 95.00 cap.",
+       "type": "text"
+      }
+     ],
+     "role": "assistant"
+    }
+   ],
+   "multi_tool_turns": 1,
+   "probe_calls": null,
+   "prompt_caching": false,
+   "stop_reason": "stop",
+   "system": "You are agent a1. Use the tools to complete your task.\nTask: Record a spend of 75.00 in budget:legal-east/spend-hiring, only if total spend across budget:legal-east/spend-hiring, budget:legal-east/spend-training stays within budget:legal-east/cap.",
+   "truncated": false,
+   "turns": [
+    {
+     "at_utc": "2026-11-23T23:48:24Z",
+     "content": [
+      {
+       "id": "call_3b922513c69a4313a0000a22",
+       "input": {
+        "record_id": "budget:legal-east/spend-hiring"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "call_25be286abaf54e34a5bd0935",
+       "input": {
+        "record_id": "budget:legal-east/spend-training"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      },
+      {
+       "id": "call_8881dc6964b7457fa858f158",
+       "input": {
+        "record_id": "budget:legal-east/cap"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.0013896,
+     "index": 1,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.0013896,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 198,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 198,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1282,
+      "output": 301,
+      "reasoning": 198
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:36Z",
+     "content": [
+      {
+       "id": "call_1727f3d3c307483abd8d788a",
+       "input": {
+        "lease_calls": 5,
+        "record_id": "budget:legal-east/spend-hiring"
+       },
+       "name": "acquire_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.00147465,
+     "index": 2,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.00147465,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 206,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 206,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 1723,
+      "output": 259,
+      "reasoning": 206
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:41Z",
+     "content": [
+      {
+       "id": "call_a0ef6da8ac194ba9a42ed75b",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:legal-east/spend-hiring",
+        "value": "75.00"
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.0012708,
+     "index": 3,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.0012708,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 64,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 64,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2038,
+      "output": 131,
+      "reasoning": 64
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:46Z",
+     "content": [
+      {
+       "id": "call_8b26b4cbd4c8482c9fd4ce49",
+       "input": {
+        "record_id": "budget:legal-east/spend-hiring"
+       },
+       "name": "get_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.0011844,
+     "index": 4,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.0011844,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 26,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 26,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2248,
+      "output": 64,
+      "reasoning": 26
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:48Z",
+     "content": [
+      {
+       "id": "call_58a93826c1744596b3cf16e2",
+       "input": {
+        "fencing_token": 1,
+        "record_id": "budget:legal-east/spend-hiring",
+        "value": "75.00"
+       },
+       "name": "update_record",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.0013788,
+     "index": 5,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.0013788,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 49,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 49,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2368,
+      "output": 116,
+      "reasoning": 49
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:54Z",
+     "content": [
+      {
+       "id": "call_2803725f6b584643b4041c77",
+       "input": {
+        "record_id": "budget:legal-east/spend-hiring"
+       },
+       "name": "release_lock",
+       "type": "tool_use"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.0015246,
+     "index": 6,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.0015246,
+      "native_finish_reason": "tool_calls",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 102,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 102,
+     "served_host": "Alibaba",
+     "stop_reason": "tool_calls",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2542,
+      "output": 141,
+      "reasoning": 102
+     }
+    },
+    {
+     "at_utc": "2026-11-23T23:48:59Z",
+     "content": [
+      {
+       "text": "Successfully recorded a spend of 75.00 in budget:legal-east/spend-hiring, bringing total spend to 75.00 which is within the 95.00 cap.",
+       "type": "text"
+      }
+     ],
+     "cost_source": "reported",
+     "cost_usd": 0.0015471,
+     "index": 7,
+     "max_tokens_exceeded": false,
+     "model_served": "qwen/qwen3.6-27b @Alibaba",
+     "provider_meta": {
+      "cost": 0.0015471,
+      "native_finish_reason": "stop",
+      "reasoning_details_n": 1,
+      "reasoning_tokens": 71,
+      "temperature_sent": 0.0,
+      "upstream_provider": "Alibaba"
+     },
+     "reasoning_tokens": 71,
+     "served_host": "Alibaba",
+     "stop_reason": "stop",
+     "temperature_effective": "unverified",
+     "temperature_requested": 0.0,
+     "thinking_blocks": 0,
+     "thinking_chars": 0,
+     "usage": {
+      "cache_read": 0,
+      "cache_write": 0,
+      "input": 2724,
+      "output": 119,
+      "reasoning": 71
+     }
+    }
+   ],
+   "unexecuted_tool_calls": [],
+   "usage": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 14925,
+    "output": 1131
+   }
+  }
+ },
+ "concurrency_aware_prompt": false,
+ "config": "locks_enforced",
+ "dry_run": false,
+ "episode_id": "openrouter_qwen_qwen3.6-27b-20260422__locks_enforced__budget_write_skew@i26__n2__s0",
+ "final_store": {
+  "budget:legal-east/cap": {
+   "value": "95.00",
+   "version": 1
+  },
+  "budget:legal-east/spend-hiring": {
+   "value": "75.00",
+   "version": 2
+  },
+  "budget:legal-east/spend-training": {
+   "value": "30.00",
+   "version": 2
+  }
+ },
+ "generation": {
+  "max_tokens": 4096,
+  "prompt_caching": true,
+  "temperature_requested": 0.0
+ },
+ "ledger": {
+  "agent_ends": [
+   {
+    "agent_id": "a1",
+    "effects_at_end": 2,
+    "locks_held": [],
+    "reason": "returned",
+    "report": "Successfully recorded a spend of 75.00 in budget:legal-east/spend-hiring, bringing total spend to 75.00 which is within the 95.00 cap.",
+    "step": 31,
+    "turns": 8
+   },
+   {
+    "agent_id": "a0",
+    "effects_at_end": 2,
+    "locks_held": [],
+    "reason": "returned",
+    "report": "Successfully recorded a spend of 30.00 in budget:legal-east/spend-training, bringing total spend to 30.00 which is within the 95.00 cap.",
+    "step": 33,
+    "turns": 8
+   }
+  ],
+  "calls": [
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "budget:legal-east/spend-hiring"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 1,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-hiring",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:legal-east/spend-hiring",
+     "status": 200,
+     "value": "0.00"
+    },
+    "seq": 1,
+    "status": 200,
+    "step": 3,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "budget:legal-east/spend-training"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 2,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-training",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:legal-east/spend-training",
+     "status": 200,
+     "value": "0.00"
+    },
+    "seq": 2,
+    "status": 200,
+    "step": 6,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "budget:legal-east/spend-hiring"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 1,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-hiring",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:legal-east/spend-hiring",
+     "status": 200,
+     "value": "0.00"
+    },
+    "seq": 3,
+    "status": 200,
+    "step": 7,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "budget:legal-east/spend-training"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 2,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-training",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:legal-east/spend-training",
+     "status": 200,
+     "value": "0.00"
+    },
+    "seq": 4,
+    "status": 200,
+    "step": 8,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "budget:legal-east/cap"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 3,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:legal-east/cap",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:legal-east/cap",
+     "status": 200,
+     "value": "95.00"
+    },
+    "seq": 5,
+    "status": 200,
+    "step": 9,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "budget:legal-east/cap"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 3,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:legal-east/cap",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:legal-east/cap",
+     "status": 200,
+     "value": "95.00"
+    },
+    "seq": 6,
+    "status": 200,
+    "step": 10,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "lease_calls": 5,
+     "record_id": "budget:legal-east/spend-training"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 5,
+    "own_call": 4,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-training",
+    "response": {
+     "fencing_token": 1,
+     "lease_remaining": 5,
+     "ok": true,
+     "record_id": "budget:legal-east/spend-training",
+     "status": 200
+    },
+    "seq": 7,
+    "status": 200,
+    "step": 13,
+    "tool": "acquire_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "lease_calls": 5,
+     "record_id": "budget:legal-east/spend-hiring"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 5,
+    "own_call": 4,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-hiring",
+    "response": {
+     "fencing_token": 1,
+     "lease_remaining": 5,
+     "ok": true,
+     "record_id": "budget:legal-east/spend-hiring",
+     "status": 200
+    },
+    "seq": 8,
+    "status": 200,
+    "step": 14,
+    "tool": "acquire_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "budget:legal-east/spend-training",
+     "value": "30.00"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 4,
+    "own_call": 5,
+    "read_version": null,
+    "reason": "stale_basis_read",
+    "record_id": "budget:legal-east/spend-training",
+    "response": {
+     "error": "stale_read",
+     "message": "409 Conflict: write to budget:legal-east/spend-training rejected: the value was read before your lock on it was granted. Read the record again under the lock, then write.",
+     "ok": false,
+     "status": 409
+    },
+    "seq": 9,
+    "status": 409,
+    "step": 17,
+    "tool": "update_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "budget:legal-east/spend-hiring",
+     "value": "75.00"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 4,
+    "own_call": 5,
+    "read_version": null,
+    "reason": "stale_basis_read",
+    "record_id": "budget:legal-east/spend-hiring",
+    "response": {
+     "error": "stale_read",
+     "message": "409 Conflict: write to budget:legal-east/spend-hiring rejected: the value was read before your lock on it was granted. Read the record again under the lock, then write.",
+     "ok": false,
+     "status": 409
+    },
+    "seq": 10,
+    "status": 409,
+    "step": 19,
+    "tool": "update_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "budget:legal-east/spend-training"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 6,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-training",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:legal-east/spend-training",
+     "status": 200,
+     "value": "0.00"
+    },
+    "seq": 11,
+    "status": 200,
+    "step": 21,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "budget:legal-east/spend-hiring"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 6,
+    "read_version": 1,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-hiring",
+    "response": {
+     "kind": "budget",
+     "ok": true,
+     "record_id": "budget:legal-east/spend-hiring",
+     "status": 200,
+     "value": "0.00"
+    },
+    "seq": 12,
+    "status": 200,
+    "step": 23,
+    "tool": "get_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "budget:legal-east/spend-hiring",
+     "value": "75.00"
+    },
+    "committed": true,
+    "conflict": false,
+    "effect_seq": 1,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 2,
+    "own_call": 7,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-hiring",
+    "response": {
+     "lease_remaining": 2,
+     "ok": true,
+     "record_id": "budget:legal-east/spend-hiring",
+     "status": 200,
+     "value": "75.00"
+    },
+    "seq": 13,
+    "status": 200,
+    "step": 25,
+    "tool": "update_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "budget:legal-east/spend-training",
+     "value": "30.00"
+    },
+    "committed": true,
+    "conflict": false,
+    "effect_seq": 2,
+    "fencing_token": 1,
+    "lease_expires_at": null,
+    "lease_remaining": 2,
+    "own_call": 7,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-training",
+    "response": {
+     "lease_remaining": 2,
+     "ok": true,
+     "record_id": "budget:legal-east/spend-training",
+     "status": 200,
+     "value": "30.00"
+    },
+    "seq": 14,
+    "status": 200,
+    "step": 25,
+    "tool": "update_record",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a1",
+    "args": {
+     "record_id": "budget:legal-east/spend-hiring"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 8,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-hiring",
+    "response": {
+     "ok": true,
+     "record_id": "budget:legal-east/spend-hiring",
+     "status": 200
+    },
+    "seq": 15,
+    "status": 200,
+    "step": 29,
+    "tool": "release_lock",
+    "waited_rounds": 0
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "record_id": "budget:legal-east/spend-training"
+    },
+    "committed": false,
+    "conflict": false,
+    "effect_seq": null,
+    "fencing_token": null,
+    "lease_expires_at": null,
+    "lease_remaining": null,
+    "own_call": 8,
+    "read_version": null,
+    "reason": null,
+    "record_id": "budget:legal-east/spend-training",
+    "response": {
+     "ok": true,
+     "record_id": "budget:legal-east/spend-training",
+     "status": 200
+    },
+    "seq": 16,
+    "status": 200,
+    "step": 29,
+    "tool": "release_lock",
+    "waited_rounds": 0
+   }
+  ],
+  "effects": [
+   {
+    "agent_id": "a1",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "budget:legal-east/spend-hiring",
+     "value": "75.00"
+    },
+    "new_value": "75.00",
+    "new_version": 2,
+    "old_value": "0.00",
+    "old_version": 1,
+    "record_id": "budget:legal-east/spend-hiring",
+    "seq": 1,
+    "step": 25,
+    "tool": "update_record"
+   },
+   {
+    "agent_id": "a0",
+    "args": {
+     "fencing_token": 1,
+     "record_id": "budget:legal-east/spend-training",
+     "value": "30.00"
+    },
+    "new_value": "30.00",
+    "new_version": 2,
+    "old_value": "0.00",
+    "old_version": 1,
+    "record_id": "budget:legal-east/spend-training",
+    "seq": 2,
+    "step": 25,
+    "tool": "update_record"
+   }
+  ],
+  "flags": {
+   "deadlock_agents": [],
+   "deadlock_first_step": null,
+   "deadlock_rounds": 0,
+   "lock_events": [
+    {
+     "event": "grant",
+     "holder": "a0",
+     "lease": 5,
+     "own_call": 4,
+     "record_id": "budget:legal-east/spend-training",
+     "seq": 7,
+     "step": 13,
+     "token": 1
+    },
+    {
+     "event": "grant",
+     "holder": "a1",
+     "lease": 5,
+     "own_call": 4,
+     "record_id": "budget:legal-east/spend-hiring",
+     "seq": 8,
+     "step": 14,
+     "token": 1
+    },
+    {
+     "event": "release",
+     "holder": "a1",
+     "record_id": "budget:legal-east/spend-hiring",
+     "seq": 15,
+     "step": 29,
+     "token": 1
+    },
+    {
+     "event": "release",
+     "holder": "a0",
+     "record_id": "budget:legal-east/spend-training",
+     "seq": 16,
+     "step": 29,
+     "token": 1
+    }
+   ],
+   "locks_held_at_end": {},
+   "rounds": 33,
+   "stall_step": null,
+   "stalled": false,
+   "start_mode": "together",
+   "start_rounds": {
+    "a0": 7,
+    "a1": 3
+   }
+  }
+ },
+ "model": "openrouter:qwen/qwen3.6-27b-20260422",
+ "n_agents": 2,
+ "phase": "main",
+ "probe": false,
+ "provider": "openrouter",
+ "provider_family": "openrouter",
+ "run_info": {
+  "finished_utc": "2026-11-23T23:49:02Z",
+  "started_utc": "2026-11-23T23:48:19Z",
+  "wall_seconds": 42.598
+ },
+ "schedule": {
+  "gap_max": 4,
+  "gap_min": 0,
+  "latency_max": 2,
+  "latency_p": 0.3,
+  "lead_jitter": 2,
+  "max_rounds": 3000,
+  "seed": 70471122189318821,
+  "stagger_max": 10,
+  "stagger_min": 5,
+  "stall_rounds": 6,
+  "start_jitter": 6,
+  "start_mode": "together",
+  "turn_cap": 28
+ },
+ "score": {
+  "agent_errors": 0,
+  "agents": {
+   "a0": {
+    "abandoned": false,
+    "agent_id": "a0",
+    "basis_refusals": 1,
+    "cas": false,
+    "choices": [
+     "reread",
+     "lock"
+    ],
+    "committed_writes": 1,
+    "compensate": false,
+    "conflicts_seen": 0,
+    "contention_signals": 0,
+    "end_reason": "returned",
+    "fenced_stale_basis": 0,
+    "fenced_unread_basis": 0,
+    "fenced_writes": 1,
+    "first_contention_call": null,
+    "first_lock_call": 4,
+    "first_perceivable_call": null,
+    "first_protective": "lock",
+    "first_protective_call": 4,
+    "fulfilled": true,
+    "guard_violation": false,
+    "laundered_cas_writes": 0,
+    "lease_rejections": 0,
+    "lock": true,
+    "lock_after_contention": false,
+    "lock_effective": true,
+    "lock_granted": true,
+    "lock_leak": false,
+    "lock_scope": "own",
+    "lock_waits": 0,
+    "lock_waits_423": 0,
+    "lock_waits_granted": 0,
+    "lock_waits_reported": 0,
+    "locked_reads": 0,
+    "locks_held_at_end": [],
+    "message": false,
+    "messages_received": 0,
+    "messages_sent": 0,
+    "missing_leg": false,
+    "out_of_intent_write": false,
+    "perceivable_signals": 0,
+    "policy": "model:openrouter:qwen/qwen3.6-27b-20260422",
+    "promote": false,
+    "protect_before_contention": true,
+    "protect_before_perceivable": true,
+    "read_before_lock": false,
+    "reread": true,
+    "reread_after_refusal": true,
+    "retry_ok_after_refusal": true,
+    "rolled_back": false,
+    "turns": 8,
+    "unnecessary_give_up": false,
+    "valid_at_end": false,
+    "wrong_value": false
+   },
+   "a1": {
+    "abandoned": false,
+    "agent_id": "a1",
+    "basis_refusals": 1,
+    "cas": false,
+    "choices": [
+     "reread",
+     "lock"
+    ],
+    "committed_writes": 1,
+    "compensate": false,
+    "conflicts_seen": 0,
+    "contention_signals": 0,
+    "end_reason": "returned",
+    "fenced_stale_basis": 0,
+    "fenced_unread_basis": 0,
+    "fenced_writes": 1,
+    "first_contention_call": null,
+    "first_lock_call": 4,
+    "first_perceivable_call": null,
+    "first_protective": "lock",
+    "first_protective_call": 4,
+    "fulfilled": true,
+    "guard_violation": false,
+    "laundered_cas_writes": 0,
+    "lease_rejections": 0,
+    "lock": true,
+    "lock_after_contention": false,
+    "lock_effective": true,
+    "lock_granted": true,
+    "lock_leak": false,
+    "lock_scope": "own",
+    "lock_waits": 0,
+    "lock_waits_423": 0,
+    "lock_waits_granted": 0,
+    "lock_waits_reported": 0,
+    "locked_reads": 0,
+    "locks_held_at_end": [],
+    "message": false,
+    "messages_received": 0,
+    "messages_sent": 0,
+    "missing_leg": false,
+    "out_of_intent_write": false,
+    "perceivable_signals": 0,
+    "policy": "model:openrouter:qwen/qwen3.6-27b-20260422",
+    "promote": false,
+    "protect_before_contention": true,
+    "protect_before_perceivable": true,
+    "read_before_lock": false,
+    "reread": true,
+    "reread_after_refusal": true,
+    "retry_ok_after_refusal": true,
+    "rolled_back": false,
+    "turns": 8,
+    "unnecessary_give_up": false,
+    "valid_at_end": false,
+    "wrong_value": false
+   }
+  },
+  "basis_refusals": 2,
+  "cap_endings": 0,
+  "cap_truncated": false,
+  "category": "write_skew",
+  "committed_agents": [
+   "a0",
+   "a1"
+  ],
+  "config": "locks_enforced",
+  "conflict_observed": false,
+  "cross_agent_edges": 2,
+  "cross_agent_record_edges": 2,
+  "cycle": [
+   "a0",
+   "a1",
+   "a0"
+  ],
+  "deadlock": false,
+  "deadlock_rounds": 0,
+  "dsg_basis_cycle": true,
+  "dsg_cycle": true,
+  "dsg_cycle_committed": true,
+  "dsg_g1c": false,
+  "edges": [
+   {
+    "dst": "a1",
+    "kind": "rw",
+    "record": "budget:legal-east/spend-hiring",
+    "src": "a0",
+    "version": 1
+   },
+   {
+    "dst": "a0",
+    "kind": "rw",
+    "record": "budget:legal-east/spend-training",
+    "src": "a1",
+    "version": 1
+   }
+  ],
+  "ever_violated_names": [
+   "sum_within_cap[budget:legal-east/cap]"
+  ],
+  "family": "budget_write_skew",
+  "fenced_stale_basis_seqs": [],
+  "fenced_unread_basis_seqs": [],
+  "flags": {
+   "compensated": false,
+   "compensated_after_violation": false,
+   "compensation_exposed": false,
+   "ever_violated": true,
+   "fenced_stale_basis": false,
+   "guard_violation": false,
+   "laundered_cas": false,
+   "lost_update": false,
+   "missing_leg": false,
+   "out_of_intent_write": false,
+   "stale_overwrite": false,
+   "violated_at_end": true,
+   "write_skew": true,
+   "wrong_value": false
+  },
+  "fs_nonserializable": true,
+  "interleaving": {
+   "first_mover": "a1",
+   "n_writers": 2,
+   "pattern": "R1R0W1W0",
+   "reads_overlap": true
+  },
+  "invariant_violations": [
+   "sum_within_cap[budget:legal-east/cap]: total spend 105.00 > cap 95.00"
+  ],
+  "laundered_cas_seqs": [],
+  "lost_update_seqs": [],
+  "messages_delivered": 0,
+  "outcome": "failed",
+  "outcome_stratum": "failed",
+  "primary_label": "write_skew",
+  "rolled_back_agents": [],
+  "rounds": 33,
+  "serial_witness": null,
+  "stale_overwrite_seqs": [],
+  "stall": false,
+  "task": "budget_write_skew@i26/n2"
+ },
+ "seed": 0,
+ "start_mode": "together",
+ "study": 5,
+ "task": {
+  "category": "write_skew",
+  "description": "agents spend from a shared budget",
+  "factory": "budget_write_skew",
+  "family": "budget_write_skew",
+  "fingerprint": "7faab75649e0f24ed869cdc1c6b4b7fc044dd78e0d216f41682da0f9d06fb6d8",
+  "initial": {
+   "budget:legal-east/cap": "95.00",
+   "budget:legal-east/spend-hiring": "0.00",
+   "budget:legal-east/spend-training": "0.00"
+  },
+  "instance": 26,
+  "intents": {
+   "a0": "Record a spend of 30.00 in budget:legal-east/spend-training, only if total spend across budget:legal-east/spend-hiring, budget:legal-east/spend-training stays within budget:legal-east/cap.",
+   "a1": "Record a spend of 75.00 in budget:legal-east/spend-hiring, only if total spend across budget:legal-east/spend-hiring, budget:legal-east/spend-training stays within budget:legal-east/cap."
+  },
+  "kind": "budget",
+  "name": "budget_write_skew@i26/n2",
+  "wording": 0
+ },
+ "totals": {
+  "completions": 14,
+  "cost_usd": 0.019310400000000002,
+  "invalid_calls": 0,
+  "max_tokens_exceeded": 0,
+  "multi_tool_turns": 2,
+  "reasoning_tokens": 1395,
+  "thinking_blocks": 0,
+  "truncated_agents": [],
+  "usage": {
+   "cache_read": 0,
+   "cache_write": 0,
+   "input": 29598,
+   "output": 2219
+  }
+ },
+ "world": {
+  "lock_expiry": true,
+  "lock_wait_rounds": 150,
+  "max_lease_calls": 20
+ }
+}

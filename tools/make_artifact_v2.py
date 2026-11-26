@@ -677,12 +677,7 @@ def top_readme(b: Build, a, fz4, fz5, ov4, ov5, freeze5_out: str, counts: dict, 
           + ", and the internal pre-submission and pre-spend review documents (R1 to R3, T1 to T8, T3b, T3c, T7b, T8b, T8c, "
           "V1, V1b, V2 and V2b: internal checks, not peer review).", "",
           "## AI use", "",
-          "This work was AI-assisted: Claude models (Anthropic, which also provides three of the six evaluated models) "
-          "assisted under the author's direction and review. The author chose the research question, scope and budget, "
-          "reviewed and approved the designs, hypotheses and analysis plans, filed both registrations under her own "
-          "account and ran the experiments on her machine with her API credit (the Study 2 run was started by a queued "
-          "job on her Mac after the registration was filed; `STUDY2_RUN_LOG.md`). The paper's Acknowledgments carry its "
-          "AI-use statement.", "",
+          "The paper's Acknowledgments carry the AI-use statement.", "",
           "## Cite", ""]
     if anon:
         L += ["Anonymous. \"" + TITLE + "\" Under review. (Citation details are added at camera-ready.)", ""]
